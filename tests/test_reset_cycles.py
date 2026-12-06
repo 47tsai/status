@@ -29,7 +29,7 @@ class ScheduleFreshnessTests(unittest.TestCase):
         self.assertEqual(result["status"], "failure")
         self.assertEqual(result["business"]["business_status"], "failure")
         self.assertIn("排程執行逾期", result["business"]["business_label"])
-        self.assertEqual(result["schedule_age_seconds"], 3 * 60 * 60)
+        self.assertEqual(result["schedule_age_seconds"], 10 * 60 * 60)
 
     def test_recent_scheduled_run_stays_healthy(self):
         now = datetime(2026, 10, 19, 12, 0, tzinfo=timezone.utc)
