@@ -1,10 +1,15 @@
 import unittest
 from datetime import datetime, timezone
 
-from scripts.update_status import apply_schedule_freshness, classify_checkin_result, classify_claim_state, parse_checkin_record, reset_cycle_date
+from scripts.update_status import MONITORED_REPOS, SCHEDULED_RUN_MAX_AGE, apply_schedule_freshness, classify_checkin_result, classify_claim_state, parse_checkin_record, reset_cycle_date
 
 
 class ScheduleFreshnessTests(unittest.TestCase):
+    def test_chi_sources_are_not_monitored_or_schedule_checked(self):
+        for name in ("chi-source", "chi-source-personal"):
+            self.assertNotIn(name, MONITORED_REPOS)
+            self.assertNotIn(name, SCHEDULED_RUN_MAX_AGE)
+
     def make_item(self, name, created_at, status="success"):
         return {
             "name": name,
@@ -19,7 +24,7 @@ class ScheduleFreshnessTests(unittest.TestCase):
 
     def test_stale_scheduled_run_becomes_failure(self):
         now = datetime(2026, 10, 19, 12, 0, tzinfo=timezone.utc)
-        item = self.make_item("chi-source", "2026-10-19T09:00:00Z")
+        item = self.make_item("free-game", "2026-10-19T02:00:00Z")
         result = apply_schedule_freshness(item, now)
         self.assertEqual(result["status"], "failure")
         self.assertEqual(result["business"]["business_status"], "failure")
@@ -28,7 +33,7 @@ class ScheduleFreshnessTests(unittest.TestCase):
 
     def test_recent_scheduled_run_stays_healthy(self):
         now = datetime(2026, 10, 19, 12, 0, tzinfo=timezone.utc)
-        item = self.make_item("chi-source", "2026-10-19T10:30:00Z")
+        item = self.make_item("free-game", "2026-10-19T11:00:00Z")
         result = apply_schedule_freshness(item, now)
         self.assertEqual(result["status"], "success")
         self.assertEqual(result["business"]["business_status"], "success")
