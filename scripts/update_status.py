@@ -15,8 +15,6 @@ OWNER = "47tsai"
 MONITORED_REPOS = (
     "status",
     "free-game",
-    "chi-source-personal",
-    "chi-source",
     "sc-auto-claim",
     "apktwsign",
     "bahasign",
@@ -42,8 +40,6 @@ PROFILES = {
     "free-game": {"kind": "freegame", "title": "限免遊戲通知"},
     "apktwsign": {"kind": "checkin", "title": "APK.TW 自動簽到"},
     "bahasign": {"kind": "checkin", "title": "巴哈姆特自動簽到"},
-    "chi-source": {"kind": "source", "title": "Chi Source", "health_url": "https://ipa.chi.qzz.io/"},
-    "chi-source-personal": {"kind": "source", "title": "Chi Source Personal", "health_url": "https://ipap.chi.qzz.io/"},
     "h": {"kind": "deploy", "title": "H", "health_url": "https://h.chi.qzz.io/"},
     "nav": {"kind": "deploy", "title": "Chi 的工具箱", "health_url": "https://nav.chi.qzz.io/"},
     "merch": {"kind": "deploy", "title": "周邊收藏網", "health_url": "https://merch.chi.qzz.io/"},
@@ -81,8 +77,6 @@ TAIPEI_TZ = ZoneInfo("Asia/Taipei")
 # Thresholds include generous room for delayed queues and occasional slow runs.
 SCHEDULED_RUN_MAX_AGE = {
     "status": 25 * 60,
-    "chi-source": 150 * 60,
-    "chi-source-personal": 150 * 60,
     "sc-auto-claim": 10 * 60 * 60,
     "free-game": 8 * 60 * 60,
     "apktwsign": 16 * 60 * 60,
