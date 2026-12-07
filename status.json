@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T04:51:25.428684+00:00",
+  "generated_at": "2026-12-07T05:01:31.790675+00:00",
   "repository_count": 15,
   "repositories": [
     {
@@ -43,8 +43,72 @@
         ],
         "evidence_url": "https://github.com/47tsai/apktwsign/blob/main/activity.md"
       },
-      "schedule_age_seconds": 3006,
+      "schedule_age_seconds": 3613,
       "schedule_max_age_seconds": 57600
+    },
+    {
+      "name": "merch",
+      "full_name": "47tsai/merch",
+      "html_url": "https://github.com/47tsai/merch",
+      "workflow": "Reconcile",
+      "status": "success",
+      "branch": "main",
+      "updated_at": "2026-12-07T01:40:23Z",
+      "created_at": "2026-12-07T01:40:16Z",
+      "event": "schedule",
+      "commit_message": "perf(images): migrate batch 13 to WebP (3 images, -74.4%)",
+      "duration_seconds": 7,
+      "runs_url": "https://github.com/47tsai/merch/actions",
+      "run_url": "https://github.com/47tsai/merch/actions/runs/47730521058",
+      "business": {
+        "kind": "deploy",
+        "title": "周邊收藏網",
+        "business_status": "failure",
+        "business_label": "網站 HTTP 或頁面內容檢查失敗",
+        "metrics": [
+          {
+            "label": "部署結果",
+            "value": "成功",
+            "tone": "good"
+          },
+          {
+            "label": "分支",
+            "value": "－",
+            "tone": "normal"
+          },
+          {
+            "label": "網站 HTTP",
+            "value": "503",
+            "tone": "bad"
+          },
+          {
+            "label": "頁面內容",
+            "value": "異常",
+            "tone": "bad"
+          }
+        ],
+        "details": [
+          {
+            "label": "最近一次部署",
+            "result": "網站 HTTP 或頁面內容檢查失敗",
+            "time": "2026-12-07 09:40:23",
+            "tone": "bad"
+          },
+          {
+            "label": "網站可用性檢查",
+            "result": "https://merch.chi.qzz.io/ · HTTP 503",
+            "time": "",
+            "tone": "bad"
+          },
+          {
+            "label": "頁面內容",
+            "result": "HTTP 503",
+            "time": "",
+            "tone": "bad"
+          }
+        ],
+        "evidence_url": "https://github.com/47tsai/merch/actions"
+      }
     },
     {
       "name": "sms-service",
@@ -53,8 +117,8 @@
       "workflow": "外部服務探測",
       "status": "success",
       "branch": "Cloudflare Workers",
-      "updated_at": "2026-12-07T04:51:25.337398+00:00",
-      "created_at": "2026-12-07T04:51:25.337411+00:00",
+      "updated_at": "2026-12-07T05:01:31.604715+00:00",
+      "created_at": "2026-12-07T05:01:31.604721+00:00",
       "event": "healthcheck",
       "commit_message": "每 10 分鐘自動更新檢查 Chi SMS 健康端點",
       "duration_seconds": null,
@@ -78,7 +142,7 @@
           },
           {
             "label": "回應時間",
-            "value": "91 ms",
+            "value": "185 ms",
             "tone": "normal"
           }
         ],
@@ -100,8 +164,8 @@
       "workflow": "外部服務探測",
       "status": "success",
       "branch": "Cloudflare Pages",
-      "updated_at": "2026-12-07T04:51:25.069024+00:00",
-      "created_at": "2026-12-07T04:51:25.069036+00:00",
+      "updated_at": "2026-12-07T05:01:31.338502+00:00",
+      "created_at": "2026-12-07T05:01:31.338513+00:00",
       "event": "healthcheck",
       "commit_message": "每 10 分鐘自動更新檢查 Chi 個人主站首頁",
       "duration_seconds": null,
@@ -125,7 +189,7 @@
           },
           {
             "label": "回應時間",
-            "value": "266 ms",
+            "value": "265 ms",
             "tone": "normal"
           }
         ],
@@ -147,8 +211,8 @@
       "workflow": "外部服務探測",
       "status": "success",
       "branch": "VPS-01",
-      "updated_at": "2026-12-07T04:51:24.481194+00:00",
-      "created_at": "2026-12-07T04:51:24.481206+00:00",
+      "updated_at": "2026-12-07T05:01:30.665286+00:00",
+      "created_at": "2026-12-07T05:01:30.665294+00:00",
       "event": "healthcheck",
       "commit_message": "每 10 分鐘自動更新檢查 SubsTracker 公開首頁",
       "duration_seconds": null,
@@ -172,7 +236,7 @@
           },
           {
             "label": "回應時間",
-            "value": "587 ms",
+            "value": "672 ms",
             "tone": "normal"
           }
         ],
@@ -194,8 +258,8 @@
       "workflow": "外部服務探測",
       "status": "success",
       "branch": "VPS-01",
-      "updated_at": "2026-12-07T04:51:24.298257+00:00",
-      "created_at": "2026-12-07T04:51:24.298270+00:00",
+      "updated_at": "2026-12-07T05:01:30.479784+00:00",
+      "created_at": "2026-12-07T05:01:30.479794+00:00",
       "event": "healthcheck",
       "commit_message": "每 10 分鐘自動更新檢查 Chi Auth 公開首頁",
       "duration_seconds": null,
@@ -219,7 +283,7 @@
           },
           {
             "label": "回應時間",
-            "value": "180 ms",
+            "value": "184 ms",
             "tone": "normal"
           }
         ],
@@ -241,8 +305,8 @@
       "workflow": "外部服務探測",
       "status": "success",
       "branch": "VPS-01",
-      "updated_at": "2026-12-07T04:51:23.833939+00:00",
-      "created_at": "2026-12-07T04:51:23.833951+00:00",
+      "updated_at": "2026-12-07T05:01:29.779503+00:00",
+      "created_at": "2026-12-07T05:01:29.779513+00:00",
       "event": "healthcheck",
       "commit_message": "每 10 分鐘自動更新檢查 Vaultwarden /alive 存活端點",
       "duration_seconds": null,
@@ -266,7 +330,7 @@
           },
           {
             "label": "回應時間",
-            "value": "464 ms",
+            "value": "700 ms",
             "tone": "normal"
           }
         ],
@@ -288,8 +352,8 @@
       "workflow": "外部服務探測",
       "status": "success",
       "branch": "OCI",
-      "updated_at": "2026-12-07T04:51:23.362429+00:00",
-      "created_at": "2026-12-07T04:51:23.362442+00:00",
+      "updated_at": "2026-12-07T05:01:29.134726+00:00",
+      "created_at": "2026-12-07T05:01:29.134736+00:00",
       "event": "healthcheck",
       "commit_message": "每 10 分鐘自動更新檢查一個公開服務端點",
       "duration_seconds": null,
@@ -320,7 +384,7 @@
         "details": [
           {
             "label": "免費遊戲自動領取",
-            "result": "HTTP 200 · HTTP 與基本頁面內容檢查通過 · 470 ms",
+            "result": "HTTP 200 · HTTP 與基本頁面內容檢查通過 · 644 ms",
             "time": "",
             "tone": "good"
           }
@@ -335,8 +399,8 @@
       "workflow": "外部服務探測",
       "status": "success",
       "branch": "OCI",
-      "updated_at": "2026-12-07T04:51:21.351942+00:00",
-      "created_at": "2026-12-07T04:51:21.351952+00:00",
+      "updated_at": "2026-12-07T05:01:26.620255+00:00",
+      "created_at": "2026-12-07T05:01:26.620263+00:00",
       "event": "healthcheck",
       "commit_message": "每 10 分鐘自動更新檢查三個公開服務端點",
       "duration_seconds": null,
@@ -367,19 +431,19 @@
         "details": [
           {
             "label": "Alist",
-            "result": "HTTP 200 · HTTP 與基本頁面內容檢查通過 · 492 ms",
+            "result": "HTTP 200 · HTTP 與基本頁面內容檢查通過 · 691 ms",
             "time": "",
             "tone": "good"
           },
           {
             "label": "BiliTool",
-            "result": "HTTP 200 · HTTP 回應正常（HTML 無 title，略過標題檢查） · 866 ms",
+            "result": "HTTP 200 · HTTP 回應正常（HTML 無 title，略過標題檢查） · 1235 ms",
             "time": "",
             "tone": "good"
           },
           {
             "label": "Twitch Drops Miner",
-            "result": "Cloudflare Access 登入頁可達 · HTTP 200 · 650 ms",
+            "result": "Cloudflare Access 登入頁可達 · HTTP 200 · 586 ms",
             "time": "",
             "tone": "good"
           }
@@ -394,13 +458,13 @@
       "workflow": "Update Actions status",
       "status": "success",
       "branch": "main",
-      "updated_at": "2026-12-07T04:41:58Z",
-      "created_at": "2026-12-07T04:40:59Z",
+      "updated_at": "2026-12-07T04:51:57Z",
+      "created_at": "2026-12-07T04:50:57Z",
       "event": "workflow_dispatch",
       "commit_message": "chore: update project business status",
-      "duration_seconds": 59,
+      "duration_seconds": 60,
       "runs_url": "https://github.com/47tsai/status/actions",
-      "run_url": "https://github.com/47tsai/status/actions/runs/47750982162",
+      "run_url": "https://github.com/47tsai/status/actions/runs/47752101446",
       "business": {
         "kind": "dashboard",
         "title": "Chi Status 監控儀表板",
@@ -427,13 +491,13 @@
           {
             "label": "最近更新工作流程",
             "result": "資料更新成功",
-            "time": "2026-12-07 12:41:58",
+            "time": "2026-12-07 12:51:57",
             "tone": "good"
           }
         ],
         "evidence_url": "https://github.com/47tsai/status/actions"
       },
-      "schedule_age_seconds": 607,
+      "schedule_age_seconds": 620,
       "schedule_max_age_seconds": 1500
     },
     {
@@ -505,7 +569,7 @@
         ],
         "evidence_url": "https://github.com/47tsai/free-game/tree/main/data"
       },
-      "schedule_age_seconds": 3003,
+      "schedule_age_seconds": 3612,
       "schedule_max_age_seconds": 28800
     },
     {
@@ -549,72 +613,8 @@
         ],
         "evidence_url": "https://github.com/47tsai/bahasign/blob/main/README.md"
       },
-      "schedule_age_seconds": 3008,
+      "schedule_age_seconds": 3614,
       "schedule_max_age_seconds": 57600
-    },
-    {
-      "name": "merch",
-      "full_name": "47tsai/merch",
-      "html_url": "https://github.com/47tsai/merch",
-      "workflow": "Reconcile",
-      "status": "success",
-      "branch": "main",
-      "updated_at": "2026-12-07T01:40:23Z",
-      "created_at": "2026-12-07T01:40:16Z",
-      "event": "schedule",
-      "commit_message": "perf(images): migrate batch 13 to WebP (3 images, -74.4%)",
-      "duration_seconds": 7,
-      "runs_url": "https://github.com/47tsai/merch/actions",
-      "run_url": "https://github.com/47tsai/merch/actions/runs/47730521058",
-      "business": {
-        "kind": "deploy",
-        "title": "周邊收藏網",
-        "business_status": "success",
-        "business_label": "部署成功、HTTP 與基本頁面內容檢查通過",
-        "metrics": [
-          {
-            "label": "部署結果",
-            "value": "成功",
-            "tone": "good"
-          },
-          {
-            "label": "分支",
-            "value": "－",
-            "tone": "normal"
-          },
-          {
-            "label": "網站 HTTP",
-            "value": "200",
-            "tone": "good"
-          },
-          {
-            "label": "頁面內容",
-            "value": "通過",
-            "tone": "good"
-          }
-        ],
-        "details": [
-          {
-            "label": "最近一次部署",
-            "result": "部署成功、HTTP 與基本頁面內容檢查通過",
-            "time": "2026-12-07 09:40:23",
-            "tone": "good"
-          },
-          {
-            "label": "網站可用性檢查",
-            "result": "https://merch.chi.qzz.io/ · HTTP 200",
-            "time": "",
-            "tone": "good"
-          },
-          {
-            "label": "頁面內容",
-            "result": "HTTP 與基本頁面內容檢查通過",
-            "time": "Chi MERCH",
-            "tone": "good"
-          }
-        ],
-        "evidence_url": "https://github.com/47tsai/merch/actions"
-      }
     },
     {
       "name": "sc-auto-claim",
@@ -663,7 +663,7 @@
         ],
         "evidence_url": "https://github.com/47tsai/sc-auto-claim/tree/main"
       },
-      "schedule_age_seconds": 17404,
+      "schedule_age_seconds": 18012,
       "schedule_max_age_seconds": 36000
     },
     {
