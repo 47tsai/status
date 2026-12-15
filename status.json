@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T08:01:40.944688+00:00",
+  "generated_at": "2026-12-15T08:11:22.636674+00:00",
   "repository_count": 15,
   "repositories": [
     {
@@ -43,58 +43,8 @@
         ],
         "evidence_url": "https://github.com/47tsai/apktwsign/blob/main/activity.md"
       },
-      "schedule_age_seconds": 14423,
+      "schedule_age_seconds": 15003,
       "schedule_max_age_seconds": 57600
-    },
-    {
-      "name": "sc-auto-claim",
-      "full_name": "47tsai/sc-auto-claim",
-      "html_url": "https://github.com/47tsai/sc-auto-claim",
-      "workflow": "daily-claim",
-      "status": "in_progress",
-      "branch": "main",
-      "updated_at": "2026-12-15T08:01:15Z",
-      "created_at": "2026-12-15T08:01:09Z",
-      "event": "workflow_dispatch",
-      "commit_message": "update claim status",
-      "duration_seconds": null,
-      "runs_url": "https://github.com/47tsai/sc-auto-claim/actions",
-      "run_url": "https://github.com/47tsai/sc-auto-claim/actions/runs/49493271451",
-      "business": {
-        "kind": "claim",
-        "title": "荒野亂鬥自動領取",
-        "business_status": "unknown",
-        "business_label": "本輪領取結果待確認",
-        "metrics": [
-          {
-            "label": "本輪成功帳號",
-            "value": "0/2",
-            "tone": "normal"
-          },
-          {
-            "label": "最近領取",
-            "value": "2026-12-14 16:02:07",
-            "tone": "normal"
-          }
-        ],
-        "details": [
-          {
-            "label": "帳號 A",
-            "result": "本輪尚未確認",
-            "tone": "normal",
-            "time": "2026-12-14 16:01:49"
-          },
-          {
-            "label": "帳號 B",
-            "result": "本輪尚未確認",
-            "tone": "normal",
-            "time": "2026-12-14 16:02:07"
-          }
-        ],
-        "evidence_url": "https://github.com/47tsai/sc-auto-claim/tree/main"
-      },
-      "schedule_age_seconds": 23,
-      "schedule_max_age_seconds": 36000
     },
     {
       "name": "sms-service",
@@ -103,8 +53,8 @@
       "workflow": "外部服務探測",
       "status": "success",
       "branch": "Cloudflare Workers",
-      "updated_at": "2026-12-15T08:01:40.887234+00:00",
-      "created_at": "2026-12-15T08:01:40.887247+00:00",
+      "updated_at": "2026-12-15T08:11:22.527775+00:00",
+      "created_at": "2026-12-15T08:11:22.527787+00:00",
       "event": "healthcheck",
       "commit_message": "每 10 分鐘自動更新檢查 Chi SMS 健康端點",
       "duration_seconds": null,
@@ -128,7 +78,7 @@
           },
           {
             "label": "回應時間",
-            "value": "57 ms",
+            "value": "108 ms",
             "tone": "normal"
           }
         ],
@@ -150,8 +100,8 @@
       "workflow": "外部服務探測",
       "status": "success",
       "branch": "Cloudflare Pages",
-      "updated_at": "2026-12-15T08:01:40.696877+00:00",
-      "created_at": "2026-12-15T08:01:40.696889+00:00",
+      "updated_at": "2026-12-15T08:11:22.316734+00:00",
+      "created_at": "2026-12-15T08:11:22.316745+00:00",
       "event": "healthcheck",
       "commit_message": "每 10 分鐘自動更新檢查 Chi 個人主站首頁",
       "duration_seconds": null,
@@ -175,7 +125,7 @@
           },
           {
             "label": "回應時間",
-            "value": "188 ms",
+            "value": "209 ms",
             "tone": "normal"
           }
         ],
@@ -197,8 +147,8 @@
       "workflow": "外部服務探測",
       "status": "success",
       "branch": "VPS-01",
-      "updated_at": "2026-12-15T08:01:40.265129+00:00",
-      "created_at": "2026-12-15T08:01:40.265142+00:00",
+      "updated_at": "2026-12-15T08:11:21.907084+00:00",
+      "created_at": "2026-12-15T08:11:21.907095+00:00",
       "event": "healthcheck",
       "commit_message": "每 10 分鐘自動更新檢查 SubsTracker 公開首頁",
       "duration_seconds": null,
@@ -222,7 +172,7 @@
           },
           {
             "label": "回應時間",
-            "value": "431 ms",
+            "value": "409 ms",
             "tone": "normal"
           }
         ],
@@ -244,8 +194,8 @@
       "workflow": "外部服務探測",
       "status": "success",
       "branch": "VPS-01",
-      "updated_at": "2026-12-15T08:01:40.156626+00:00",
-      "created_at": "2026-12-15T08:01:40.156641+00:00",
+      "updated_at": "2026-12-15T08:11:21.819946+00:00",
+      "created_at": "2026-12-15T08:11:21.819959+00:00",
       "event": "healthcheck",
       "commit_message": "每 10 分鐘自動更新檢查 Chi Auth 公開首頁",
       "duration_seconds": null,
@@ -269,7 +219,7 @@
           },
           {
             "label": "回應時間",
-            "value": "106 ms",
+            "value": "85 ms",
             "tone": "normal"
           }
         ],
@@ -291,8 +241,8 @@
       "workflow": "外部服務探測",
       "status": "success",
       "branch": "VPS-01",
-      "updated_at": "2026-12-15T08:01:39.782273+00:00",
-      "created_at": "2026-12-15T08:01:39.782287+00:00",
+      "updated_at": "2026-12-15T08:11:21.172545+00:00",
+      "created_at": "2026-12-15T08:11:21.172556+00:00",
       "event": "healthcheck",
       "commit_message": "每 10 分鐘自動更新檢查 Vaultwarden /alive 存活端點",
       "duration_seconds": null,
@@ -316,7 +266,7 @@
           },
           {
             "label": "回應時間",
-            "value": "374 ms",
+            "value": "647 ms",
             "tone": "normal"
           }
         ],
@@ -338,8 +288,8 @@
       "workflow": "外部服務探測",
       "status": "success",
       "branch": "OCI",
-      "updated_at": "2026-12-15T08:01:39.383441+00:00",
-      "created_at": "2026-12-15T08:01:39.383454+00:00",
+      "updated_at": "2026-12-15T08:11:20.604168+00:00",
+      "created_at": "2026-12-15T08:11:20.604180+00:00",
       "event": "healthcheck",
       "commit_message": "每 10 分鐘自動更新檢查一個公開服務端點",
       "duration_seconds": null,
@@ -370,7 +320,7 @@
         "details": [
           {
             "label": "免費遊戲自動領取",
-            "result": "HTTP 200 · HTTP 與基本頁面內容檢查通過 · 398 ms",
+            "result": "HTTP 200 · HTTP 與基本頁面內容檢查通過 · 567 ms",
             "time": "",
             "tone": "good"
           }
@@ -385,8 +335,8 @@
       "workflow": "外部服務探測",
       "status": "success",
       "branch": "OCI",
-      "updated_at": "2026-12-15T08:01:37.859203+00:00",
-      "created_at": "2026-12-15T08:01:37.859214+00:00",
+      "updated_at": "2026-12-15T08:11:18.349532+00:00",
+      "created_at": "2026-12-15T08:11:18.349542+00:00",
       "event": "healthcheck",
       "commit_message": "每 10 分鐘自動更新檢查三個公開服務端點",
       "duration_seconds": null,
@@ -417,19 +367,19 @@
         "details": [
           {
             "label": "Alist",
-            "result": "HTTP 200 · HTTP 與基本頁面內容檢查通過 · 366 ms",
+            "result": "HTTP 200 · HTTP 與基本頁面內容檢查通過 · 678 ms",
             "time": "",
             "tone": "good"
           },
           {
             "label": "BiliTool",
-            "result": "HTTP 200 · HTTP 回應正常（HTML 無 title，略過標題檢查） · 592 ms",
+            "result": "HTTP 200 · HTTP 回應正常（HTML 無 title，略過標題檢查） · 968 ms",
             "time": "",
             "tone": "good"
           },
           {
             "label": "Twitch Drops Miner",
-            "result": "Cloudflare Access 登入頁可達 · HTTP 200 · 563 ms",
+            "result": "Cloudflare Access 登入頁可達 · HTTP 200 · 606 ms",
             "time": "",
             "tone": "good"
           }
@@ -444,13 +394,13 @@
       "workflow": "Update Actions status",
       "status": "success",
       "branch": "main",
-      "updated_at": "2026-12-15T07:51:51Z",
-      "created_at": "2026-12-15T07:50:56Z",
+      "updated_at": "2026-12-15T08:02:16Z",
+      "created_at": "2026-12-15T08:01:09Z",
       "event": "workflow_dispatch",
       "commit_message": "chore: update project business status",
-      "duration_seconds": 55,
+      "duration_seconds": 67,
       "runs_url": "https://github.com/47tsai/status/actions",
-      "run_url": "https://github.com/47tsai/status/actions/runs/49491695199",
+      "run_url": "https://github.com/47tsai/status/actions/runs/49493271057",
       "business": {
         "kind": "dashboard",
         "title": "Chi Status 監控儀表板",
@@ -477,14 +427,64 @@
           {
             "label": "最近更新工作流程",
             "result": "資料更新成功",
-            "time": "2026-12-15 15:51:51",
+            "time": "2026-12-15 16:02:16",
             "tone": "good"
           }
         ],
         "evidence_url": "https://github.com/47tsai/status/actions"
       },
-      "schedule_age_seconds": 629,
+      "schedule_age_seconds": 597,
       "schedule_max_age_seconds": 1500
+    },
+    {
+      "name": "sc-auto-claim",
+      "full_name": "47tsai/sc-auto-claim",
+      "html_url": "https://github.com/47tsai/sc-auto-claim",
+      "workflow": "daily-claim",
+      "status": "success",
+      "branch": "main",
+      "updated_at": "2026-12-15T08:02:11Z",
+      "created_at": "2026-12-15T08:01:09Z",
+      "event": "workflow_dispatch",
+      "commit_message": "update claim status",
+      "duration_seconds": 62,
+      "runs_url": "https://github.com/47tsai/sc-auto-claim/actions",
+      "run_url": "https://github.com/47tsai/sc-auto-claim/actions/runs/49493271451",
+      "business": {
+        "kind": "claim",
+        "title": "荒野亂鬥自動領取",
+        "business_status": "success",
+        "business_label": "2/2 個帳號成功",
+        "metrics": [
+          {
+            "label": "本輪成功帳號",
+            "value": "2/2",
+            "tone": "good"
+          },
+          {
+            "label": "最近領取",
+            "value": "2026-12-15 16:02:05",
+            "tone": "normal"
+          }
+        ],
+        "details": [
+          {
+            "label": "帳號 A",
+            "result": "成功",
+            "tone": "good",
+            "time": "2026-12-15 16:01:46"
+          },
+          {
+            "label": "帳號 B",
+            "result": "成功",
+            "tone": "good",
+            "time": "2026-12-15 16:02:05"
+          }
+        ],
+        "evidence_url": "https://github.com/47tsai/sc-auto-claim/tree/main"
+      },
+      "schedule_age_seconds": 603,
+      "schedule_max_age_seconds": 36000
     },
     {
       "name": "free-game",
@@ -555,7 +555,7 @@
         ],
         "evidence_url": "https://github.com/47tsai/free-game/tree/main/data"
       },
-      "schedule_age_seconds": 2654,
+      "schedule_age_seconds": 3234,
       "schedule_max_age_seconds": 28800
     },
     {
@@ -599,7 +599,7 @@
         ],
         "evidence_url": "https://github.com/47tsai/bahasign/blob/main/README.md"
       },
-      "schedule_age_seconds": 14424,
+      "schedule_age_seconds": 15004,
       "schedule_max_age_seconds": 57600
     },
     {
