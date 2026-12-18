@@ -63,6 +63,92 @@ class ChurnTests(unittest.TestCase):
         new["repositories"][0]["updated_at"] = "2026-12-18T08:05:00Z"
         self.assertTrue(update_status.payload_changed(old, new))
 
+    def test_response_time_metric_only_is_not_a_change(self):
+        old = payload()
+        old["repositories"][1]["business"]["metrics"] = [
+            {"label": "回應時間", "value": "122 ms", "tone": "normal"}
+        ]
+        new = copy.deepcopy(old)
+        new["repositories"][1]["business"]["metrics"][0]["value"] = "157 ms"
+        self.assertFalse(update_status.payload_changed(old, new))
+        # Losing the measurement entirely is a real state change.
+        new["repositories"][1]["business"]["metrics"][0]["value"] = "未取得"
+        self.assertTrue(update_status.payload_changed(old, new))
+
+    def test_detail_latency_tail_only_is_not_a_change(self):
+        old = payload()
+        old["repositories"][1]["business"]["details"] = [
+            {"label": "Alist",
+             "result": "HTTP 200 · HTTP 與基本頁面內容檢查通過 · 682 ms",
+             "time": "", "tone": "good"}
+        ]
+        new = copy.deepcopy(old)
+        new["repositories"][1]["business"]["details"][0]["result"] = (
+            "HTTP 200 · HTTP 與基本頁面內容檢查通過 · 477 ms"
+        )
+        self.assertFalse(update_status.payload_changed(old, new))
+        # The outcome text before the latency tail still gates the change.
+        new["repositories"][1]["business"]["details"][0]["result"] = (
+            "非 HTTP 200 · HTTP 502 · 477 ms"
+        )
+        self.assertTrue(update_status.payload_changed(old, new))
+
+    def _status_self_payload(self):
+        return {
+            "generated_at": "2026-12-18T08:00:00+00:00",
+            "repository_count": 1,
+            "repositories": [
+                {
+                    "name": "status",
+                    "status": "success",
+                    "event": "workflow_dispatch",
+                    "run_url": "https://github.com/47tsai/status/actions/runs/1",
+                    "created_at": "2026-12-18T07:50:00Z",
+                    "updated_at": "2026-12-18T07:51:05Z",
+                    "duration_seconds": 65,
+                    "commit_message": "chore: update project business status",
+                    "schedule_age_seconds": 600,
+                    "business": {
+                        "business_status": "success",
+                        "business_label": "資料更新成功",
+                        "metrics": [],
+                        "details": [
+                            {"label": "最近更新工作流程", "result": "資料更新成功",
+                             "time": "2026-12-18 15:51:05", "tone": "good"}
+                        ],
+                    },
+                }
+            ],
+        }
+
+    def test_status_self_run_fields_only_is_not_a_change(self):
+        old = self._status_self_payload()
+        new = copy.deepcopy(old)
+        item = new["repositories"][0]
+        item["event"] = "schedule"
+        item["run_url"] = "https://github.com/47tsai/status/actions/runs/2"
+        item["created_at"] = "2026-12-18T08:00:00Z"
+        item["updated_at"] = "2026-12-18T08:01:12Z"
+        item["duration_seconds"] = 72
+        item["commit_message"] = "fix: something else"
+        item["schedule_age_seconds"] = 60
+        item["business"]["details"][0]["time"] = "2026-12-18 16:01:12"
+        self.assertFalse(update_status.payload_changed(old, new))
+
+    def test_status_self_failure_is_not_hidden(self):
+        old = self._status_self_payload()
+        new = copy.deepcopy(old)
+        item = new["repositories"][0]
+        item["status"] = "failure"
+        item["run_url"] = "https://github.com/47tsai/status/actions/runs/2"
+        item["updated_at"] = "2026-12-18T08:01:12Z"
+        item["business"]["business_status"] = "failure"
+        item["business"]["business_label"] = "資料更新失敗"
+        item["business"]["details"][0]["result"] = "資料更新失敗"
+        item["business"]["details"][0]["time"] = "2026-12-18 16:01:12"
+        item["business"]["details"][0]["tone"] = "bad"
+        self.assertTrue(update_status.payload_changed(old, new))
+
     def test_freshness_age_label_only_is_not_a_change(self):
         old = payload()
         old["repositories"][0]["status"] = "failure"
