@@ -796,14 +796,20 @@ def stale_fallback(repo, previous_item, error):
     return item
 
 def canonical_payload(payload):
-    """Strip volatile timestamps so unchanged status does not churn commits.
+    """Strip volatile per-run values so unchanged status does not churn commits.
 
     generated_at, synthetic healthcheck probe times, monitor-error times,
     schedule age counters, and age labels change every 10-minute run even
-    when nothing substantive changed. Comparing canonical forms lets main()
-    keep the previous file (and its timestamps) in that case. Crossing a
-    freshness threshold still changes status/business_status, so real
-    transitions are never hidden.
+    when nothing substantive changed. The same is true of measured response
+    latencies (the ``回應時間`` metric and the ``· N ms`` tail on VPS detail
+    results) and of the dashboard's own card, which points at its latest
+    completed run and therefore gets a new run URL, timestamps, duration,
+    commit message, and event every cycle. Comparing canonical forms lets
+    main() keep the previous file (and its timestamps) in those cases.
+    Only the volatile values are normalised: status, business_status,
+    business_label, detail results/tones, and non-latency metric values are
+    kept verbatim, so crossing a freshness threshold or a run starting to
+    fail still counts as a change and is never hidden.
     """
     canonical = copy.deepcopy(payload or {})
     canonical.pop("generated_at", None)
@@ -813,6 +819,14 @@ def canonical_payload(payload):
         if item.get("event") in ("healthcheck", "monitor-error"):
             item.pop("updated_at", None)
             item.pop("created_at", None)
+        if item.get("name") == "status":
+            # The self card always describes the newest completed run of
+            # this very workflow, so its run identity changes every cycle
+            # even when the outcome is identical. Drop only the run-scoped
+            # fields; status/business fields below still gate the change.
+            for field in ("run_url", "created_at", "updated_at",
+                          "duration_seconds", "commit_message", "event"):
+                item.pop(field, None)
         item.pop("schedule_age_seconds", None)
         warning = item.get("monitor_warning") or ""
         if "排程執行距今" in warning:
@@ -820,10 +834,32 @@ def canonical_payload(payload):
         business = item.get("business") or {}
         metrics = business.get("metrics")
         if isinstance(metrics, list):
-            business["metrics"] = [
-                m for m in metrics
-                if not (isinstance(m, dict) and m.get("label") == "排程新鮮度")
-            ]
+            kept_metrics = []
+            for m in metrics:
+                if isinstance(m, dict) and m.get("label") == "排程新鮮度":
+                    continue
+                if isinstance(m, dict) and m.get("label") == "回應時間":
+                    # Latency jitters every probe; keep the metric (and a
+                    # non-numeric value such as 未取得, which is a real
+                    # state change) but normalise the measured number.
+                    m = dict(m)
+                    if re.fullmatch(r"\d+\s*ms", str(m.get("value", "")).strip()):
+                        m["value"] = "<latency> ms"
+                kept_metrics.append(m)
+            business["metrics"] = kept_metrics
+        details = business.get("details")
+        if isinstance(details, list):
+            for detail in details:
+                if not isinstance(detail, dict):
+                    continue
+                result = detail.get("result")
+                if isinstance(result, str):
+                    # VPS endpoint details end with the probe latency,
+                    # e.g. "HTTP 200 · …檢查通過 · 682 ms". Strip only
+                    # that tail so the outcome text still gates changes.
+                    detail["result"] = re.sub(r"\s*·\s*\d+\s*ms\s*$", "", result)
+                if item.get("name") == "status":
+                    detail.pop("time", None)
     return canonical
 
 
