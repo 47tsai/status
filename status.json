@@ -1,71 +1,7 @@
 {
-  "generated_at": "2026-12-18T14:20:07.888096+00:00",
+  "generated_at": "2026-12-18T14:21:28.521864+00:00",
   "repository_count": 15,
   "repositories": [
-    {
-      "name": "h",
-      "full_name": "47tsai/h",
-      "html_url": "https://github.com/47tsai/h",
-      "workflow": "Deploy to GitHub Pages",
-      "status": "in_progress",
-      "branch": "main",
-      "updated_at": "2026-12-18T14:19:25Z",
-      "created_at": "2026-12-18T14:19:16Z",
-      "event": "push",
-      "commit_message": "Merge pull request #7 from 47tsai/feat/chi-system-repin-11cda90",
-      "duration_seconds": null,
-      "runs_url": "https://github.com/47tsai/h/actions",
-      "run_url": "https://github.com/47tsai/h/actions/runs/50313927692",
-      "business": {
-        "kind": "deploy",
-        "title": "H",
-        "business_status": "running",
-        "business_label": "部署進行中",
-        "metrics": [
-          {
-            "label": "部署結果",
-            "value": "in_progress",
-            "tone": "normal"
-          },
-          {
-            "label": "分支",
-            "value": "－",
-            "tone": "normal"
-          },
-          {
-            "label": "網站 HTTP",
-            "value": "200",
-            "tone": "good"
-          },
-          {
-            "label": "頁面內容",
-            "value": "通過",
-            "tone": "good"
-          }
-        ],
-        "details": [
-          {
-            "label": "最近一次部署",
-            "result": "部署進行中",
-            "time": "2026-12-18 22:19:25",
-            "tone": "normal"
-          },
-          {
-            "label": "網站可用性檢查",
-            "result": "https://h.chi.qzz.io/ · HTTP 200",
-            "time": "",
-            "tone": "good"
-          },
-          {
-            "label": "頁面內容",
-            "result": "HTTP 與基本頁面內容檢查通過",
-            "time": "Chi Tools",
-            "tone": "good"
-          }
-        ],
-        "evidence_url": "https://github.com/47tsai/h/actions"
-      }
-    },
     {
       "name": "sms-service",
       "full_name": "Chi SMS · SMS 簡訊轉發服務",
@@ -73,8 +9,8 @@
       "workflow": "外部服務探測",
       "status": "success",
       "branch": "Cloudflare Workers",
-      "updated_at": "2026-12-18T14:20:07.762867+00:00",
-      "created_at": "2026-12-18T14:20:07.762877+00:00",
+      "updated_at": "2026-12-18T14:21:28.427166+00:00",
+      "created_at": "2026-12-18T14:21:28.427180+00:00",
       "event": "healthcheck",
       "commit_message": "每 10 分鐘自動更新檢查 Chi SMS 健康端點",
       "duration_seconds": null,
@@ -98,7 +34,7 @@
           },
           {
             "label": "回應時間",
-            "value": "125 ms",
+            "value": "94 ms",
             "tone": "normal"
           }
         ],
@@ -120,8 +56,8 @@
       "workflow": "外部服務探測",
       "status": "success",
       "branch": "Cloudflare Pages",
-      "updated_at": "2026-12-18T14:20:07.423787+00:00",
-      "created_at": "2026-12-18T14:20:07.423800+00:00",
+      "updated_at": "2026-12-18T14:21:28.067957+00:00",
+      "created_at": "2026-12-18T14:21:28.067972+00:00",
       "event": "healthcheck",
       "commit_message": "每 10 分鐘自動更新檢查 Chi 個人主站首頁",
       "duration_seconds": null,
@@ -145,7 +81,7 @@
           },
           {
             "label": "回應時間",
-            "value": "337 ms",
+            "value": "357 ms",
             "tone": "normal"
           }
         ],
@@ -167,8 +103,8 @@
       "workflow": "外部服務探測",
       "status": "success",
       "branch": "VPS-01",
-      "updated_at": "2026-12-18T14:20:06.527733+00:00",
-      "created_at": "2026-12-18T14:20:06.527747+00:00",
+      "updated_at": "2026-12-18T14:21:27.670654+00:00",
+      "created_at": "2026-12-18T14:21:27.670669+00:00",
       "event": "healthcheck",
       "commit_message": "每 10 分鐘自動更新檢查 SubsTracker 公開首頁",
       "duration_seconds": null,
@@ -192,7 +128,7 @@
           },
           {
             "label": "回應時間",
-            "value": "895 ms",
+            "value": "396 ms",
             "tone": "normal"
           }
         ],
@@ -214,8 +150,8 @@
       "workflow": "外部服務探測",
       "status": "success",
       "branch": "VPS-01",
-      "updated_at": "2026-12-18T14:20:06.325832+00:00",
-      "created_at": "2026-12-18T14:20:06.325845+00:00",
+      "updated_at": "2026-12-18T14:21:27.512300+00:00",
+      "created_at": "2026-12-18T14:21:27.512315+00:00",
       "event": "healthcheck",
       "commit_message": "每 10 分鐘自動更新檢查 Chi Auth 公開首頁",
       "duration_seconds": null,
@@ -239,7 +175,7 @@
           },
           {
             "label": "回應時間",
-            "value": "199 ms",
+            "value": "156 ms",
             "tone": "normal"
           }
         ],
@@ -261,8 +197,8 @@
       "workflow": "外部服務探測",
       "status": "success",
       "branch": "VPS-01",
-      "updated_at": "2026-12-18T14:20:05.734915+00:00",
-      "created_at": "2026-12-18T14:20:05.734927+00:00",
+      "updated_at": "2026-12-18T14:21:27.113938+00:00",
+      "created_at": "2026-12-18T14:21:27.113950+00:00",
       "event": "healthcheck",
       "commit_message": "每 10 分鐘自動更新檢查 Vaultwarden /alive 存活端點",
       "duration_seconds": null,
@@ -286,7 +222,7 @@
           },
           {
             "label": "回應時間",
-            "value": "590 ms",
+            "value": "398 ms",
             "tone": "normal"
           }
         ],
@@ -308,8 +244,8 @@
       "workflow": "外部服務探測",
       "status": "success",
       "branch": "OCI",
-      "updated_at": "2026-12-18T14:20:05.025388+00:00",
-      "created_at": "2026-12-18T14:20:05.025399+00:00",
+      "updated_at": "2026-12-18T14:21:26.702511+00:00",
+      "created_at": "2026-12-18T14:21:26.702524+00:00",
       "event": "healthcheck",
       "commit_message": "每 10 分鐘自動更新檢查一個公開服務端點",
       "duration_seconds": null,
@@ -340,7 +276,7 @@
         "details": [
           {
             "label": "免費遊戲自動領取",
-            "result": "HTTP 200 · HTTP 與基本頁面內容檢查通過 · 708 ms",
+            "result": "HTTP 200 · HTTP 與基本頁面內容檢查通過 · 410 ms",
             "time": "",
             "tone": "good"
           }
@@ -355,8 +291,8 @@
       "workflow": "外部服務探測",
       "status": "success",
       "branch": "OCI",
-      "updated_at": "2026-12-18T14:20:01.834015+00:00",
-      "created_at": "2026-12-18T14:20:01.834024+00:00",
+      "updated_at": "2026-12-18T14:21:24.913605+00:00",
+      "created_at": "2026-12-18T14:21:24.913615+00:00",
       "event": "healthcheck",
       "commit_message": "每 10 分鐘自動更新檢查三個公開服務端點",
       "duration_seconds": null,
@@ -387,24 +323,137 @@
         "details": [
           {
             "label": "Alist",
-            "result": "HTTP 200 · HTTP 與基本頁面內容檢查通過 · 848 ms",
+            "result": "HTTP 200 · HTTP 與基本頁面內容檢查通過 · 393 ms",
             "time": "",
             "tone": "good"
           },
           {
             "label": "BiliTool",
-            "result": "HTTP 200 · HTTP 回應正常（HTML 無 title，略過標題檢查） · 1490 ms",
+            "result": "HTTP 200 · HTTP 回應正常（HTML 無 title，略過標題檢查） · 627 ms",
             "time": "",
             "tone": "good"
           },
           {
             "label": "Twitch Drops Miner",
-            "result": "Cloudflare Access 登入頁可達 · HTTP 200 · 850 ms",
+            "result": "Cloudflare Access 登入頁可達 · HTTP 200 · 766 ms",
             "time": "",
             "tone": "good"
           }
         ],
         "evidence_url": null
+      }
+    },
+    {
+      "name": "status",
+      "full_name": "47tsai/status",
+      "html_url": "https://github.com/47tsai/status",
+      "workflow": "Update Actions status",
+      "status": "success",
+      "branch": "main",
+      "updated_at": "2026-12-18T14:20:52Z",
+      "created_at": "2026-12-18T14:19:39Z",
+      "event": "push",
+      "commit_message": "Merge pull request #8 from 47tsai/fix/dark-brand-repin-cache-bust",
+      "duration_seconds": 73,
+      "runs_url": "https://github.com/47tsai/status/actions",
+      "run_url": "https://github.com/47tsai/status/actions/runs/50313997606",
+      "business": {
+        "kind": "dashboard",
+        "title": "Chi Status 監控儀表板",
+        "business_status": "success",
+        "business_label": "資料更新成功",
+        "metrics": [
+          {
+            "label": "監控範圍",
+            "value": "公開儲存庫",
+            "tone": "normal"
+          },
+          {
+            "label": "更新頻率",
+            "value": "每 10 分鐘自動更新",
+            "tone": "normal"
+          },
+          {
+            "label": "資料更新狀態",
+            "value": "資料更新成功",
+            "tone": "good"
+          }
+        ],
+        "details": [
+          {
+            "label": "最近更新工作流程",
+            "result": "資料更新成功",
+            "time": "2026-12-18 22:20:52",
+            "tone": "good"
+          }
+        ],
+        "evidence_url": "https://github.com/47tsai/status/actions"
+      },
+      "schedule_age_seconds": 96,
+      "schedule_max_age_seconds": 1500
+    },
+    {
+      "name": "h",
+      "full_name": "47tsai/h",
+      "html_url": "https://github.com/47tsai/h",
+      "workflow": "Deploy to GitHub Pages",
+      "status": "success",
+      "branch": "main",
+      "updated_at": "2026-12-18T14:20:22Z",
+      "created_at": "2026-12-18T14:19:16Z",
+      "event": "push",
+      "commit_message": "Merge pull request #7 from 47tsai/feat/chi-system-repin-11cda90",
+      "duration_seconds": 66,
+      "runs_url": "https://github.com/47tsai/h/actions",
+      "run_url": "https://github.com/47tsai/h/actions/runs/50313927692",
+      "business": {
+        "kind": "deploy",
+        "title": "H",
+        "business_status": "success",
+        "business_label": "部署成功、HTTP 與基本頁面內容檢查通過",
+        "metrics": [
+          {
+            "label": "部署結果",
+            "value": "成功",
+            "tone": "good"
+          },
+          {
+            "label": "分支",
+            "value": "－",
+            "tone": "normal"
+          },
+          {
+            "label": "網站 HTTP",
+            "value": "200",
+            "tone": "good"
+          },
+          {
+            "label": "頁面內容",
+            "value": "通過",
+            "tone": "good"
+          }
+        ],
+        "details": [
+          {
+            "label": "最近一次部署",
+            "result": "部署成功、HTTP 與基本頁面內容檢查通過",
+            "time": "2026-12-18 22:20:22",
+            "tone": "good"
+          },
+          {
+            "label": "網站可用性檢查",
+            "result": "https://h.chi.qzz.io/ · HTTP 200",
+            "time": "",
+            "tone": "good"
+          },
+          {
+            "label": "頁面內容",
+            "result": "HTTP 與基本頁面內容檢查通過",
+            "time": "Chi Tools",
+            "tone": "good"
+          }
+        ],
+        "evidence_url": "https://github.com/47tsai/h/actions"
       }
     },
     {
@@ -470,55 +519,6 @@
         ],
         "evidence_url": "https://github.com/47tsai/nav/actions"
       }
-    },
-    {
-      "name": "status",
-      "full_name": "47tsai/status",
-      "html_url": "https://github.com/47tsai/status",
-      "workflow": "Update Actions status",
-      "status": "success",
-      "branch": "main",
-      "updated_at": "2026-12-18T14:12:32Z",
-      "created_at": "2026-12-18T14:10:45Z",
-      "event": "workflow_dispatch",
-      "commit_message": "chore: update project business status",
-      "duration_seconds": 107,
-      "runs_url": "https://github.com/47tsai/status/actions",
-      "run_url": "https://github.com/47tsai/status/actions/runs/50312388938",
-      "business": {
-        "kind": "dashboard",
-        "title": "Chi Status 監控儀表板",
-        "business_status": "success",
-        "business_label": "資料更新成功",
-        "metrics": [
-          {
-            "label": "監控範圍",
-            "value": "公開儲存庫",
-            "tone": "normal"
-          },
-          {
-            "label": "更新頻率",
-            "value": "每 10 分鐘自動更新",
-            "tone": "normal"
-          },
-          {
-            "label": "資料更新狀態",
-            "value": "資料更新成功",
-            "tone": "good"
-          }
-        ],
-        "details": [
-          {
-            "label": "最近更新工作流程",
-            "result": "資料更新成功",
-            "time": "2026-12-18 22:12:32",
-            "tone": "good"
-          }
-        ],
-        "evidence_url": "https://github.com/47tsai/status/actions"
-      },
-      "schedule_age_seconds": 547,
-      "schedule_max_age_seconds": 1500
     },
     {
       "name": "free-game",
@@ -589,7 +589,7 @@
         ],
         "evidence_url": "https://github.com/47tsai/free-game/tree/main/data"
       },
-      "schedule_age_seconds": 14570,
+      "schedule_age_seconds": 14653,
       "schedule_max_age_seconds": 28800
     },
     {
@@ -639,7 +639,7 @@
         ],
         "evidence_url": "https://github.com/47tsai/sc-auto-claim/tree/main"
       },
-      "schedule_age_seconds": 22734,
+      "schedule_age_seconds": 22817,
       "schedule_max_age_seconds": 36000
     },
     {
@@ -683,7 +683,7 @@
         ],
         "evidence_url": "https://github.com/47tsai/bahasign/blob/main/README.md"
       },
-      "schedule_age_seconds": 37135,
+      "schedule_age_seconds": 37218,
       "schedule_max_age_seconds": 57600
     },
     {
@@ -727,7 +727,7 @@
         ],
         "evidence_url": "https://github.com/47tsai/apktwsign/blob/main/activity.md"
       },
-      "schedule_age_seconds": 37135,
+      "schedule_age_seconds": 37218,
       "schedule_max_age_seconds": 57600
     },
     {
