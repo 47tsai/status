@@ -1,54 +1,7 @@
 {
-  "generated_at": "2026-12-18T07:12:14.293467+00:00",
+  "generated_at": "2026-12-18T07:21:16.800297+00:00",
   "repository_count": 15,
   "repositories": [
-    {
-      "name": "chi-home",
-      "full_name": "Chi 個人主站",
-      "html_url": "https://chi.qzz.io/",
-      "workflow": "外部服務探測",
-      "status": "failure",
-      "branch": "Cloudflare Pages",
-      "updated_at": "2026-12-18T07:12:13.711271+00:00",
-      "created_at": "2026-12-18T07:12:13.711279+00:00",
-      "event": "healthcheck",
-      "commit_message": "每 10 分鐘自動更新檢查 Chi 個人主站首頁",
-      "duration_seconds": null,
-      "runs_url": "https://github.com/47tsai/status/actions",
-      "run_url": "https://github.com/47tsai/status/actions",
-      "business": {
-        "kind": "website",
-        "title": "Chi 個人主站",
-        "business_status": "failure",
-        "business_label": "Chi 個人主站 端點異常",
-        "metrics": [
-          {
-            "label": "檢查端點",
-            "value": "/",
-            "tone": "normal"
-          },
-          {
-            "label": "HTTP 狀態",
-            "value": "503",
-            "tone": "bad"
-          },
-          {
-            "label": "回應時間",
-            "value": "289 ms",
-            "tone": "normal"
-          }
-        ],
-        "details": [
-          {
-            "label": "端點檢查",
-            "result": "HTTP 503",
-            "time": "HTTP 503",
-            "tone": "bad"
-          }
-        ],
-        "evidence_url": "https://chi.qzz.io/"
-      }
-    },
     {
       "name": "free-game",
       "full_name": "47tsai/free-game",
@@ -118,7 +71,7 @@
         ],
         "evidence_url": "https://github.com/47tsai/free-game/tree/main/data"
       },
-      "schedule_age_seconds": 11459,
+      "schedule_age_seconds": 12002,
       "schedule_max_age_seconds": 28800
     },
     {
@@ -128,8 +81,8 @@
       "workflow": "外部服務探測",
       "status": "success",
       "branch": "Cloudflare Workers",
-      "updated_at": "2026-12-18T07:12:14.001147+00:00",
-      "created_at": "2026-12-18T07:12:14.001156+00:00",
+      "updated_at": "2026-12-18T07:21:16.719239+00:00",
+      "created_at": "2026-12-18T07:21:16.719251+00:00",
       "event": "healthcheck",
       "commit_message": "每 10 分鐘自動更新檢查 Chi SMS 健康端點",
       "duration_seconds": null,
@@ -153,7 +106,7 @@
           },
           {
             "label": "回應時間",
-            "value": "292 ms",
+            "value": "80 ms",
             "tone": "normal"
           }
         ],
@@ -169,14 +122,61 @@
       }
     },
     {
+      "name": "chi-home",
+      "full_name": "Chi 個人主站",
+      "html_url": "https://chi.qzz.io/",
+      "workflow": "外部服務探測",
+      "status": "success",
+      "branch": "Cloudflare Pages",
+      "updated_at": "2026-12-18T07:21:16.508955+00:00",
+      "created_at": "2026-12-18T07:21:16.508966+00:00",
+      "event": "healthcheck",
+      "commit_message": "每 10 分鐘自動更新檢查 Chi 個人主站首頁",
+      "duration_seconds": null,
+      "runs_url": "https://github.com/47tsai/status/actions",
+      "run_url": "https://github.com/47tsai/status/actions",
+      "business": {
+        "kind": "website",
+        "title": "Chi 個人主站",
+        "business_status": "success",
+        "business_label": "Chi 個人主站 端點檢查通過",
+        "metrics": [
+          {
+            "label": "檢查端點",
+            "value": "/",
+            "tone": "normal"
+          },
+          {
+            "label": "HTTP 狀態",
+            "value": "200",
+            "tone": "good"
+          },
+          {
+            "label": "回應時間",
+            "value": "208 ms",
+            "tone": "normal"
+          }
+        ],
+        "details": [
+          {
+            "label": "端點檢查",
+            "result": "HTTP 與基本頁面內容檢查通過",
+            "time": "HTTP 200",
+            "tone": "good"
+          }
+        ],
+        "evidence_url": "https://chi.qzz.io/"
+      }
+    },
+    {
       "name": "sub-service",
       "full_name": "SubsTracker · 訂閱管理服務",
       "html_url": "https://sub.chi.qzz.io/",
       "workflow": "外部服務探測",
       "status": "success",
       "branch": "VPS-01",
-      "updated_at": "2026-12-18T07:12:13.140613+00:00",
-      "created_at": "2026-12-18T07:12:13.140620+00:00",
+      "updated_at": "2026-12-18T07:21:16.106503+00:00",
+      "created_at": "2026-12-18T07:21:16.106515+00:00",
       "event": "healthcheck",
       "commit_message": "每 10 分鐘自動更新檢查 SubsTracker 公開首頁",
       "duration_seconds": null,
@@ -200,7 +200,7 @@
           },
           {
             "label": "回應時間",
-            "value": "569 ms",
+            "value": "401 ms",
             "tone": "normal"
           }
         ],
@@ -222,8 +222,8 @@
       "workflow": "外部服務探測",
       "status": "success",
       "branch": "VPS-01",
-      "updated_at": "2026-12-18T07:12:12.866612+00:00",
-      "created_at": "2026-12-18T07:12:12.866621+00:00",
+      "updated_at": "2026-12-18T07:21:15.969825+00:00",
+      "created_at": "2026-12-18T07:21:15.969839+00:00",
       "event": "healthcheck",
       "commit_message": "每 10 分鐘自動更新檢查 Chi Auth 公開首頁",
       "duration_seconds": null,
@@ -247,7 +247,7 @@
           },
           {
             "label": "回應時間",
-            "value": "271 ms",
+            "value": "134 ms",
             "tone": "normal"
           }
         ],
@@ -269,8 +269,8 @@
       "workflow": "外部服務探測",
       "status": "success",
       "branch": "VPS-01",
-      "updated_at": "2026-12-18T07:12:12.243933+00:00",
-      "created_at": "2026-12-18T07:12:12.243940+00:00",
+      "updated_at": "2026-12-18T07:21:15.484203+00:00",
+      "created_at": "2026-12-18T07:21:15.484214+00:00",
       "event": "healthcheck",
       "commit_message": "每 10 分鐘自動更新檢查 Vaultwarden /alive 存活端點",
       "duration_seconds": null,
@@ -294,7 +294,7 @@
           },
           {
             "label": "回應時間",
-            "value": "622 ms",
+            "value": "485 ms",
             "tone": "normal"
           }
         ],
@@ -316,8 +316,8 @@
       "workflow": "外部服務探測",
       "status": "success",
       "branch": "OCI",
-      "updated_at": "2026-12-18T07:12:11.502509+00:00",
-      "created_at": "2026-12-18T07:12:11.502518+00:00",
+      "updated_at": "2026-12-18T07:21:14.956697+00:00",
+      "created_at": "2026-12-18T07:21:14.956710+00:00",
       "event": "healthcheck",
       "commit_message": "每 10 分鐘自動更新檢查一個公開服務端點",
       "duration_seconds": null,
@@ -348,7 +348,7 @@
         "details": [
           {
             "label": "免費遊戲自動領取",
-            "result": "HTTP 200 · HTTP 與基本頁面內容檢查通過 · 740 ms",
+            "result": "HTTP 200 · HTTP 與基本頁面內容檢查通過 · 526 ms",
             "time": "",
             "tone": "good"
           }
@@ -363,8 +363,8 @@
       "workflow": "外部服務探測",
       "status": "success",
       "branch": "OCI",
-      "updated_at": "2026-12-18T07:12:09.268325+00:00",
-      "created_at": "2026-12-18T07:12:09.268334+00:00",
+      "updated_at": "2026-12-18T07:21:12.493418+00:00",
+      "created_at": "2026-12-18T07:21:12.493428+00:00",
       "event": "healthcheck",
       "commit_message": "每 10 分鐘自動更新檢查三個公開服務端點",
       "duration_seconds": null,
@@ -395,24 +395,88 @@
         "details": [
           {
             "label": "Alist",
-            "result": "HTTP 200 · HTTP 與基本頁面內容檢查通過 · 588 ms",
+            "result": "HTTP 200 · HTTP 與基本頁面內容檢查通過 · 590 ms",
             "time": "",
             "tone": "good"
           },
           {
             "label": "BiliTool",
-            "result": "HTTP 200 · HTTP 回應正常（HTML 無 title，略過標題檢查） · 832 ms",
+            "result": "HTTP 200 · HTTP 回應正常（HTML 無 title，略過標題檢查） · 1178 ms",
             "time": "",
             "tone": "good"
           },
           {
             "label": "Twitch Drops Miner",
-            "result": "Cloudflare Access 登入頁可達 · HTTP 200 · 812 ms",
+            "result": "Cloudflare Access 登入頁可達 · HTTP 200 · 693 ms",
             "time": "",
             "tone": "good"
           }
         ],
         "evidence_url": null
+      }
+    },
+    {
+      "name": "nav",
+      "full_name": "47tsai/nav",
+      "html_url": "https://github.com/47tsai/nav",
+      "workflow": "Validate NAV",
+      "status": "success",
+      "branch": "feat/chi-system-v2-pilot",
+      "updated_at": "2026-12-18T07:19:28Z",
+      "created_at": "2026-12-18T07:19:19Z",
+      "event": "pull_request",
+      "commit_message": "chore(nav): remove icon.css superseded by v2 components.css",
+      "duration_seconds": 9,
+      "runs_url": "https://github.com/47tsai/nav/actions",
+      "run_url": "https://github.com/47tsai/nav/actions/runs/50247140369",
+      "business": {
+        "kind": "deploy",
+        "title": "Chi 的工具箱",
+        "business_status": "success",
+        "business_label": "部署成功、HTTP 與基本頁面內容檢查通過",
+        "metrics": [
+          {
+            "label": "部署結果",
+            "value": "成功",
+            "tone": "good"
+          },
+          {
+            "label": "分支",
+            "value": "－",
+            "tone": "normal"
+          },
+          {
+            "label": "網站 HTTP",
+            "value": "200",
+            "tone": "good"
+          },
+          {
+            "label": "頁面內容",
+            "value": "通過",
+            "tone": "good"
+          }
+        ],
+        "details": [
+          {
+            "label": "最近一次部署",
+            "result": "部署成功、HTTP 與基本頁面內容檢查通過",
+            "time": "2026-12-18 15:19:28",
+            "tone": "good"
+          },
+          {
+            "label": "網站可用性檢查",
+            "result": "https://nav.chi.qzz.io/ · HTTP 200",
+            "time": "",
+            "tone": "good"
+          },
+          {
+            "label": "頁面內容",
+            "result": "HTTP 與基本頁面內容檢查通過",
+            "time": "Chi導航",
+            "tone": "good"
+          }
+        ],
+        "evidence_url": "https://github.com/47tsai/nav/actions"
       }
     },
     {
@@ -422,13 +486,13 @@
       "workflow": "Update Actions status",
       "status": "success",
       "branch": "main",
-      "updated_at": "2026-12-18T07:02:07Z",
-      "created_at": "2026-12-18T07:01:03Z",
+      "updated_at": "2026-12-18T07:13:06Z",
+      "created_at": "2026-12-18T07:10:46Z",
       "event": "workflow_dispatch",
       "commit_message": "chore: update project business status",
-      "duration_seconds": 64,
+      "duration_seconds": 140,
       "runs_url": "https://github.com/47tsai/status/actions",
-      "run_url": "https://github.com/47tsai/status/actions/runs/50244603208",
+      "run_url": "https://github.com/47tsai/status/actions/runs/50245951667",
       "business": {
         "kind": "dashboard",
         "title": "Chi Status 監控儀表板",
@@ -455,13 +519,13 @@
           {
             "label": "最近更新工作流程",
             "result": "資料更新成功",
-            "time": "2026-12-18 15:02:07",
+            "time": "2026-12-18 15:13:06",
             "tone": "good"
           }
         ],
         "evidence_url": "https://github.com/47tsai/status/actions"
       },
-      "schedule_age_seconds": 654,
+      "schedule_age_seconds": 615,
       "schedule_max_age_seconds": 1500
     },
     {
@@ -529,70 +593,6 @@
       }
     },
     {
-      "name": "nav",
-      "full_name": "47tsai/nav",
-      "html_url": "https://github.com/47tsai/nav",
-      "workflow": "pages build and deployment",
-      "status": "success",
-      "branch": "main",
-      "updated_at": "2026-12-18T05:13:27Z",
-      "created_at": "2026-12-18T05:12:28Z",
-      "event": "dynamic",
-      "commit_message": "chore: auto bump version [skip ci]",
-      "duration_seconds": 59,
-      "runs_url": "https://github.com/47tsai/nav/actions",
-      "run_url": "https://github.com/47tsai/nav/actions/runs/50230432800",
-      "business": {
-        "kind": "deploy",
-        "title": "Chi 的工具箱",
-        "business_status": "success",
-        "business_label": "部署成功、HTTP 與基本頁面內容檢查通過",
-        "metrics": [
-          {
-            "label": "部署結果",
-            "value": "成功",
-            "tone": "good"
-          },
-          {
-            "label": "分支",
-            "value": "－",
-            "tone": "normal"
-          },
-          {
-            "label": "網站 HTTP",
-            "value": "200",
-            "tone": "good"
-          },
-          {
-            "label": "頁面內容",
-            "value": "通過",
-            "tone": "good"
-          }
-        ],
-        "details": [
-          {
-            "label": "最近一次部署",
-            "result": "部署成功、HTTP 與基本頁面內容檢查通過",
-            "time": "2026-12-18 13:13:27",
-            "tone": "good"
-          },
-          {
-            "label": "網站可用性檢查",
-            "result": "https://nav.chi.qzz.io/ · HTTP 200",
-            "time": "",
-            "tone": "good"
-          },
-          {
-            "label": "頁面內容",
-            "result": "HTTP 與基本頁面內容檢查通過",
-            "time": "Chi導航",
-            "tone": "good"
-          }
-        ],
-        "evidence_url": "https://github.com/47tsai/nav/actions"
-      }
-    },
-    {
       "name": "bahasign",
       "full_name": "47tsai/bahasign",
       "html_url": "https://github.com/47tsai/bahasign",
@@ -633,7 +633,7 @@
         ],
         "evidence_url": "https://github.com/47tsai/bahasign/blob/main/README.md"
       },
-      "schedule_age_seconds": 11462,
+      "schedule_age_seconds": 12006,
       "schedule_max_age_seconds": 57600
     },
     {
@@ -677,7 +677,7 @@
         ],
         "evidence_url": "https://github.com/47tsai/apktwsign/blob/main/activity.md"
       },
-      "schedule_age_seconds": 11461,
+      "schedule_age_seconds": 12005,
       "schedule_max_age_seconds": 57600
     },
     {
@@ -727,7 +727,7 @@
         ],
         "evidence_url": "https://github.com/47tsai/sc-auto-claim/tree/main"
       },
-      "schedule_age_seconds": 25858,
+      "schedule_age_seconds": 26401,
       "schedule_max_age_seconds": 36000
     },
     {
