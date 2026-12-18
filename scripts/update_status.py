@@ -795,6 +795,42 @@ def stale_fallback(repo, previous_item, error):
     item["business"] = business
     return item
 
+def canonical_payload(payload):
+    """Strip volatile timestamps so unchanged status does not churn commits.
+
+    generated_at, synthetic healthcheck probe times, monitor-error times,
+    schedule age counters, and age labels change every 10-minute run even
+    when nothing substantive changed. Comparing canonical forms lets main()
+    keep the previous file (and its timestamps) in that case. Crossing a
+    freshness threshold still changes status/business_status, so real
+    transitions are never hidden.
+    """
+    canonical = copy.deepcopy(payload or {})
+    canonical.pop("generated_at", None)
+    for item in canonical.get("repositories", []):
+        if not isinstance(item, dict):
+            continue
+        if item.get("event") in ("healthcheck", "monitor-error"):
+            item.pop("updated_at", None)
+            item.pop("created_at", None)
+        item.pop("schedule_age_seconds", None)
+        warning = item.get("monitor_warning") or ""
+        if "排程執行距今" in warning:
+            item.pop("monitor_warning", None)
+        business = item.get("business") or {}
+        metrics = business.get("metrics")
+        if isinstance(metrics, list):
+            business["metrics"] = [
+                m for m in metrics
+                if not (isinstance(m, dict) and m.get("label") == "排程新鮮度")
+            ]
+    return canonical
+
+
+def payload_changed(previous_payload, new_payload):
+    return canonical_payload(previous_payload) != canonical_payload(new_payload)
+
+
 def main():
     previous_payload = parse_json(open("status.json", encoding="utf-8").read()) if os.path.exists("status.json") else {}
     previous_items = (previous_payload or {}).get("repositories", [])
@@ -1007,6 +1043,11 @@ def main():
     results.sort(key=dashboard_priority)
     payload = {"generated_at": datetime.now(timezone.utc).isoformat(),
                "repository_count": len(results), "repositories": results}
+    if previous_payload and not payload_changed(previous_payload, payload):
+        # Nothing substantive changed: keep the previous file untouched so
+        # the workflow sees no diff and skips commit/deploy churn.
+        print(f"No substantive status change for {len(results)} repositories; keeping previous status.json.")
+        return
     with open("status.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
         f.write("\n")
