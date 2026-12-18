@@ -21,9 +21,6 @@ body{background-image:linear-gradient(var(--chi-color-grid-line) 1px,transparent
 .warning{border:1px solid color-mix(in srgb,var(--chi-color-warning) 40%,var(--chi-color-border-subtle));border-radius:10px}
 @media(prefers-reduced-motion:reduce){.project{transition:none}}
 
-/* 深色主色統一站識別綠：vendored tokens 深色 brand 覆寫漏 accent-tech 與主按鈕，
-   會掉回預設青藍 #6FD3F2（雙主色）。在此補齊，色值與 tokens 深色 accent 同系，AA 過關。 */
-[data-chi-theme="dark"][data-chi-brand="status"]{--chi-color-accent-tech:#A8E063;--chi-button-primary-background:#8CDC47;--chi-button-primary-background-hover:#A8E063;--chi-button-primary-background-active:#7CC53A;--chi-button-primary-text:#14202A;--chi-color-watermark:#8CDC4721}
 /* 淺色金字加強對比（原 #8F5D00 對白 5.62 → #7A4E00 對白 7.20） */
 [data-chi-brand="status"]:not([data-chi-theme="dark"]){--chi-color-gold:#7A4E00}
 /* 統計語意色：需要留意 >0 用異常色，=0 維持金色 */
@@ -34,3 +31,9 @@ body{background-image:linear-gradient(var(--chi-color-grid-line) 1px,transparent
 .project .tag.warn{color:var(--chi-color-warning);border-color:color-mix(in srgb,var(--chi-color-warning) 40%,var(--chi-color-border-subtle))}
 .project .tag.running{color:var(--chi-color-accent);border-color:color-mix(in srgb,var(--chi-color-accent) 40%,var(--chi-color-border-subtle))}
 .theme-mode-label{font-size:12px;font-weight:650;white-space:nowrap}
+/* 主題切換鈕：圖示＋模式標籤，寬度自適應不擠壓；v2 切角髮絲邊框 */
+.chi-header__theme{width:auto!important;min-width:0;padding:0 14px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;border:1px solid var(--chi-color-line);background:var(--chi-color-panel);color:var(--chi-color-text);border-radius:0;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+.chi-header__theme:hover{border-color:var(--chi-color-accent)}
+.chi-header__theme [data-chi-theme-icon]{color:var(--chi-color-accent);font-size:16px;line-height:1}
+.heading-actions .chi-btn{white-space:nowrap}
+@media(max-width:560px){.heading-actions{display:flex;gap:10px}.heading-actions .chi-btn{flex:1;justify-content:center;padding-inline:10px}}
