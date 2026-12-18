@@ -3,3 +3,20 @@
 .chi-subnav a{padding:var(--chi-space-3) var(--chi-space-4);border-bottom:var(--chi-base-tabs-indicator-width) solid transparent;margin-bottom:var(--chi-base-tabs-indicator-overlap);font-size:var(--chi-font-size-label);line-height:var(--chi-line-height-label);font-weight:var(--chi-font-weight-label);transition:color var(--chi-duration),border-color var(--chi-duration)}
 .chi-subnav a:hover{color:var(--chi-color-text-primary)}
 .chi-subnav a[aria-current="page"]{color:var(--chi-color-text-primary);font-weight:var(--chi-font-weight-section-title);border-bottom-color:var(--chi-color-accent)}
+
+/* chi-system v2 進階版：網格底、浮水印、工具型密度（規格 docs/ADVANCED.md） */
+body{background-image:linear-gradient(var(--chi-color-grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--chi-color-grid-line) 1px,transparent 1px);background-size:40px 40px;font-variant-numeric:tabular-nums}
+.chi-subnav{display:flex}
+.page-heading{position:relative;overflow:hidden}
+.page-heading::after{content:"C";position:absolute;right:0;top:-18px;font-size:150px;font-weight:900;font-style:italic;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--chi-color-watermark);transform:rotate(-14deg);pointer-events:none}
+.page-heading .heading-row{position:relative;z-index:1}
+.page-heading h1{font-weight:900}
+.page-heading h1 b{color:var(--chi-color-accent-tech);font-weight:inherit}
+.page-heading .eyebrow{color:var(--chi-color-accent-tech);letter-spacing:.4em;font-weight:800}
+.stats .stat-value{color:var(--chi-color-gold);font-weight:900}
+.project .status{border-radius:999px;font-weight:700}
+.project .tag{border-radius:999px}
+.project{box-shadow:none;transition:border-color 200ms cubic-bezier(.2,0,0,1)}
+.project:hover{border-color:var(--chi-color-accent)}
+.warning{border:1px solid color-mix(in srgb,var(--chi-color-warning) 40%,var(--chi-color-border-subtle));border-radius:10px}
+@media(prefers-reduced-motion:reduce){.project{transition:none}}
