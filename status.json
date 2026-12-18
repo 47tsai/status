@@ -1,51 +1,7 @@
 {
-  "generated_at": "2026-12-18T17:41:14.434455+00:00",
+  "generated_at": "2026-12-18T17:51:29.373741+00:00",
   "repository_count": 15,
   "repositories": [
-    {
-      "name": "apktwsign",
-      "full_name": "47tsai/apktwsign",
-      "html_url": "https://github.com/47tsai/apktwsign",
-      "workflow": "apktwsign",
-      "status": "failure",
-      "branch": "main",
-      "updated_at": "2026-12-18T16:04:36Z",
-      "created_at": "2026-12-18T16:01:04Z",
-      "event": "workflow_dispatch",
-      "commit_message": "Merge pull request #1 from 47tsai/fix/signin-evidence",
-      "duration_seconds": 212,
-      "runs_url": "https://github.com/47tsai/apktwsign/actions",
-      "run_url": "https://github.com/47tsai/apktwsign/actions/runs/50333051383",
-      "business": {
-        "kind": "checkin",
-        "title": "APK.TW 自動簽到",
-        "business_status": "failure",
-        "business_label": "Sign-in: ❌ 簽到失敗（重試 4 次仍失敗：簽到後檢查頁回傳空白頁（網站主機異常））",
-        "metrics": [
-          {
-            "label": "業務狀態",
-            "value": "失敗",
-            "tone": "bad"
-          },
-          {
-            "label": "最近簽到",
-            "value": "2026-12-19 00:04:32",
-            "tone": "normal"
-          }
-        ],
-        "details": [
-          {
-            "label": "來源紀錄",
-            "result": "Sign-in: ❌ 簽到失敗（重試 4 次仍失敗：簽到後檢查頁回傳空白頁（網站主機異常））",
-            "time": "2026-12-19 00:04:32",
-            "tone": "bad"
-          }
-        ],
-        "evidence_url": "https://github.com/47tsai/apktwsign/blob/main/activity.md"
-      },
-      "schedule_age_seconds": 6000,
-      "schedule_max_age_seconds": 57600
-    },
     {
       "name": "sms-service",
       "full_name": "Chi SMS · SMS 簡訊轉發服務",
@@ -53,8 +9,8 @@
       "workflow": "外部服務探測",
       "status": "success",
       "branch": "Cloudflare Workers",
-      "updated_at": "2026-12-18T17:41:14.322141+00:00",
-      "created_at": "2026-12-18T17:41:14.322156+00:00",
+      "updated_at": "2026-12-18T17:51:29.167873+00:00",
+      "created_at": "2026-12-18T17:51:29.167886+00:00",
       "event": "healthcheck",
       "commit_message": "每 10 分鐘自動更新檢查 Chi SMS 健康端點",
       "duration_seconds": null,
@@ -78,7 +34,7 @@
           },
           {
             "label": "回應時間",
-            "value": "112 ms",
+            "value": "205 ms",
             "tone": "normal"
           }
         ],
@@ -100,8 +56,8 @@
       "workflow": "外部服務探測",
       "status": "success",
       "branch": "Cloudflare Pages",
-      "updated_at": "2026-12-18T17:41:14.074725+00:00",
-      "created_at": "2026-12-18T17:41:14.074738+00:00",
+      "updated_at": "2026-12-18T17:51:28.980497+00:00",
+      "created_at": "2026-12-18T17:51:28.980510+00:00",
       "event": "healthcheck",
       "commit_message": "每 10 分鐘自動更新檢查 Chi 個人主站首頁",
       "duration_seconds": null,
@@ -125,7 +81,7 @@
           },
           {
             "label": "回應時間",
-            "value": "245 ms",
+            "value": "185 ms",
             "tone": "normal"
           }
         ],
@@ -147,8 +103,8 @@
       "workflow": "外部服務探測",
       "status": "success",
       "branch": "VPS-01",
-      "updated_at": "2026-12-18T17:41:13.441495+00:00",
-      "created_at": "2026-12-18T17:41:13.441513+00:00",
+      "updated_at": "2026-12-18T17:51:28.496351+00:00",
+      "created_at": "2026-12-18T17:51:28.496364+00:00",
       "event": "healthcheck",
       "commit_message": "每 10 分鐘自動更新檢查 SubsTracker 公開首頁",
       "duration_seconds": null,
@@ -172,7 +128,7 @@
           },
           {
             "label": "回應時間",
-            "value": "632 ms",
+            "value": "483 ms",
             "tone": "normal"
           }
         ],
@@ -194,8 +150,8 @@
       "workflow": "外部服務探測",
       "status": "success",
       "branch": "VPS-01",
-      "updated_at": "2026-12-18T17:41:13.164084+00:00",
-      "created_at": "2026-12-18T17:41:13.164097+00:00",
+      "updated_at": "2026-12-18T17:51:28.389716+00:00",
+      "created_at": "2026-12-18T17:51:28.389728+00:00",
       "event": "healthcheck",
       "commit_message": "每 10 分鐘自動更新檢查 Chi Auth 公開首頁",
       "duration_seconds": null,
@@ -219,7 +175,7 @@
           },
           {
             "label": "回應時間",
-            "value": "274 ms",
+            "value": "104 ms",
             "tone": "normal"
           }
         ],
@@ -241,8 +197,8 @@
       "workflow": "外部服務探測",
       "status": "success",
       "branch": "VPS-01",
-      "updated_at": "2026-12-18T17:41:12.333853+00:00",
-      "created_at": "2026-12-18T17:41:12.333866+00:00",
+      "updated_at": "2026-12-18T17:51:28.037760+00:00",
+      "created_at": "2026-12-18T17:51:28.037772+00:00",
       "event": "healthcheck",
       "commit_message": "每 10 分鐘自動更新檢查 Vaultwarden /alive 存活端點",
       "duration_seconds": null,
@@ -266,7 +222,7 @@
           },
           {
             "label": "回應時間",
-            "value": "830 ms",
+            "value": "351 ms",
             "tone": "normal"
           }
         ],
@@ -288,8 +244,8 @@
       "workflow": "外部服務探測",
       "status": "success",
       "branch": "OCI",
-      "updated_at": "2026-12-18T17:41:11.736857+00:00",
-      "created_at": "2026-12-18T17:41:11.736870+00:00",
+      "updated_at": "2026-12-18T17:51:27.558457+00:00",
+      "created_at": "2026-12-18T17:51:27.558471+00:00",
       "event": "healthcheck",
       "commit_message": "每 10 分鐘自動更新檢查一個公開服務端點",
       "duration_seconds": null,
@@ -320,7 +276,7 @@
         "details": [
           {
             "label": "免費遊戲自動領取",
-            "result": "HTTP 200 · HTTP 與基本頁面內容檢查通過 · 596 ms",
+            "result": "HTTP 200 · HTTP 與基本頁面內容檢查通過 · 478 ms",
             "time": "",
             "tone": "good"
           }
@@ -335,8 +291,8 @@
       "workflow": "外部服務探測",
       "status": "success",
       "branch": "OCI",
-      "updated_at": "2026-12-18T17:41:08.740418+00:00",
-      "created_at": "2026-12-18T17:41:08.740429+00:00",
+      "updated_at": "2026-12-18T17:51:25.583038+00:00",
+      "created_at": "2026-12-18T17:51:25.583048+00:00",
       "event": "healthcheck",
       "commit_message": "每 10 分鐘自動更新檢查三個公開服務端點",
       "duration_seconds": null,
@@ -367,25 +323,118 @@
         "details": [
           {
             "label": "Alist",
-            "result": "HTTP 200 · HTTP 與基本頁面內容檢查通過 · 867 ms",
+            "result": "HTTP 200 · HTTP 與基本頁面內容檢查通過 · 397 ms",
             "time": "",
             "tone": "good"
           },
           {
             "label": "BiliTool",
-            "result": "HTTP 200 · HTTP 回應正常（HTML 無 title，略過標題檢查） · 1379 ms",
+            "result": "HTTP 200 · HTTP 回應正常（HTML 無 title，略過標題檢查） · 938 ms",
             "time": "",
             "tone": "good"
           },
           {
             "label": "Twitch Drops Miner",
-            "result": "Cloudflare Access 登入頁可達 · HTTP 200 · 747 ms",
+            "result": "Cloudflare Access 登入頁可達 · HTTP 200 · 638 ms",
             "time": "",
             "tone": "good"
           }
         ],
         "evidence_url": null
       }
+    },
+    {
+      "name": "apktwsign",
+      "full_name": "47tsai/apktwsign",
+      "html_url": "https://github.com/47tsai/apktwsign",
+      "workflow": "apktwsign",
+      "status": "success",
+      "branch": "main",
+      "updated_at": "2026-12-18T17:47:38Z",
+      "created_at": "2026-12-18T17:47:19Z",
+      "event": "workflow_dispatch",
+      "commit_message": "Merge pull request #2 from 47tsai/fix/restore-original-signin",
+      "duration_seconds": 19,
+      "runs_url": "https://github.com/47tsai/apktwsign/actions",
+      "run_url": "https://github.com/47tsai/apktwsign/actions/runs/50353222630",
+      "business": {
+        "kind": "checkin",
+        "title": "APK.TW 自動簽到",
+        "business_status": "success",
+        "business_label": "Sign-in: ✅ 簽到成功",
+        "metrics": [
+          {
+            "label": "業務狀態",
+            "value": "成功",
+            "tone": "good"
+          },
+          {
+            "label": "最近簽到",
+            "value": "2026-12-19 01:47:34",
+            "tone": "normal"
+          }
+        ],
+        "details": [
+          {
+            "label": "來源紀錄",
+            "result": "Sign-in: ✅ 簽到成功",
+            "time": "2026-12-19 01:47:34",
+            "tone": "good"
+          }
+        ],
+        "evidence_url": "https://github.com/47tsai/apktwsign/blob/main/activity.md"
+      },
+      "schedule_age_seconds": 242,
+      "schedule_max_age_seconds": 57600
+    },
+    {
+      "name": "status",
+      "full_name": "47tsai/status",
+      "html_url": "https://github.com/47tsai/status",
+      "workflow": "Update Actions status",
+      "status": "success",
+      "branch": "main",
+      "updated_at": "2026-12-18T17:41:47Z",
+      "created_at": "2026-12-18T17:40:45Z",
+      "event": "workflow_dispatch",
+      "commit_message": "chore: update project business status",
+      "duration_seconds": 62,
+      "runs_url": "https://github.com/47tsai/status/actions",
+      "run_url": "https://github.com/47tsai/status/actions/runs/50352014312",
+      "business": {
+        "kind": "dashboard",
+        "title": "Chi Status 監控儀表板",
+        "business_status": "success",
+        "business_label": "資料更新成功",
+        "metrics": [
+          {
+            "label": "監控範圍",
+            "value": "公開儲存庫",
+            "tone": "normal"
+          },
+          {
+            "label": "更新頻率",
+            "value": "每 10 分鐘自動更新",
+            "tone": "normal"
+          },
+          {
+            "label": "資料更新狀態",
+            "value": "資料更新成功",
+            "tone": "good"
+          }
+        ],
+        "details": [
+          {
+            "label": "最近更新工作流程",
+            "result": "資料更新成功",
+            "time": "2026-12-19 01:41:47",
+            "tone": "good"
+          }
+        ],
+        "evidence_url": "https://github.com/47tsai/status/actions"
+      },
+      "schedule_age_seconds": 629,
+      "schedule_max_age_seconds": 1500
     },
     {
       "name": "sc-auto-claim",
@@ -434,57 +483,8 @@
         ],
         "evidence_url": "https://github.com/47tsai/sc-auto-claim/tree/main"
       },
-      "schedule_age_seconds": 191,
+      "schedule_age_seconds": 807,
       "schedule_max_age_seconds": 36000
-    },
-    {
-      "name": "status",
-      "full_name": "47tsai/status",
-      "html_url": "https://github.com/47tsai/status",
-      "workflow": "Update Actions status",
-      "status": "success",
-      "branch": "main",
-      "updated_at": "2026-12-18T17:32:43Z",
-      "created_at": "2026-12-18T17:30:58Z",
-      "event": "workflow_dispatch",
-      "commit_message": "chore: update project business status",
-      "duration_seconds": 105,
-      "runs_url": "https://github.com/47tsai/status/actions",
-      "run_url": "https://github.com/47tsai/status/actions/runs/50350181290",
-      "business": {
-        "kind": "dashboard",
-        "title": "Chi Status 監控儀表板",
-        "business_status": "success",
-        "business_label": "資料更新成功",
-        "metrics": [
-          {
-            "label": "監控範圍",
-            "value": "公開儲存庫",
-            "tone": "normal"
-          },
-          {
-            "label": "更新頻率",
-            "value": "每 10 分鐘自動更新",
-            "tone": "normal"
-          },
-          {
-            "label": "資料更新狀態",
-            "value": "資料更新成功",
-            "tone": "good"
-          }
-        ],
-        "details": [
-          {
-            "label": "最近更新工作流程",
-            "result": "資料更新成功",
-            "time": "2026-12-19 01:32:43",
-            "tone": "good"
-          }
-        ],
-        "evidence_url": "https://github.com/47tsai/status/actions"
-      },
-      "schedule_age_seconds": 600,
-      "schedule_max_age_seconds": 1500
     },
     {
       "name": "bahasign",
@@ -527,7 +527,7 @@
         ],
         "evidence_url": "https://github.com/47tsai/bahasign/blob/main/README.md"
       },
-      "schedule_age_seconds": 6001,
+      "schedule_age_seconds": 6618,
       "schedule_max_age_seconds": 57600
     },
     {
@@ -599,7 +599,7 @@
         ],
         "evidence_url": "https://github.com/47tsai/free-game/tree/main/data"
       },
-      "schedule_age_seconds": 5999,
+      "schedule_age_seconds": 6614,
       "schedule_max_age_seconds": 28800
     },
     {
