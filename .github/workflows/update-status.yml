@@ -24,6 +24,8 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
     permissions:
       contents: write
       actions: read
@@ -70,9 +72,11 @@ jobs:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: python scripts/notify_discord.py
       - name: Commit updated status data
+        id: commit
         run: |
           if git diff --quiet -- status.json alert-state.json; then
             echo "No status changes."
+            echo changed=false >> $GITHUB_OUTPUT
             exit 0
           fi
           git config user.name "github-actions[bot]"
@@ -81,8 +85,10 @@ jobs:
           git commit -m "chore: update project business status"
           git pull --rebase origin main
           git push origin HEAD:main
+          echo changed=true >> $GITHUB_OUTPUT
 
   package:
+    if: needs.update.outputs.changed == 'true' || github.event_name == 'push'
     needs: update
     runs-on: ubuntu-latest
     permissions:
