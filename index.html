@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="zh-Hant" data-chi-theme="light" data-chi-theme-mode="system" data-chi-layout="header" data-chi-brand="status">
+<html lang="zh-Hant" data-chi-theme="light" data-chi-theme-mode="system" data-chi-layout="header" data-chi-brand="status" data-chi-density="tool">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#F7F8FA">
+<meta name="theme-color" content="#F6F8FA">
 <title>Chi Status · 狀態總覽</title>
-<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/47tsai/chi-system/2b8cd040116133a580bae0136794679fdafdaeb1/logo/status-w.png">
-<link rel="apple-touch-icon" href="https://raw.githubusercontent.com/47tsai/chi-system/2b8cd040116133a580bae0136794679fdafdaeb1/logo/status-w.png">
+<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/47tsai/chi-system/ea0627330fa4d0ed3f8c9509c90928b1bea7d328/logo/status-w.png">
+<link rel="apple-touch-icon" href="https://raw.githubusercontent.com/47tsai/chi-system/ea0627330fa4d0ed3f8c9509c90928b1bea7d328/logo/status-w.png">
 <script src="chi-system/theme.js"></script>
 <script src="chi-system/icon.js"></script>
 <link rel="stylesheet" href="chi-system/tokens.css">
@@ -37,8 +37,8 @@ a.chi-btn{text-decoration:none}
 <div class="chi-shell"><div class="chi-content">
 <header class="chi-header">
 <a class="chi-header__brand" href="/" aria-label="Chi Status 狀態總覽首頁">
-<img class="chi-header__logo chi-header__logo--light" src="https://raw.githubusercontent.com/47tsai/chi-system/2b8cd040116133a580bae0136794679fdafdaeb1/logo/status-b.png" alt="" width="32" height="32">
-<img class="chi-header__logo chi-header__logo--dark" src="https://raw.githubusercontent.com/47tsai/chi-system/2b8cd040116133a580bae0136794679fdafdaeb1/logo/status-w.png" alt="" width="32" height="32">
+<img class="chi-header__logo chi-header__logo--light" src="https://raw.githubusercontent.com/47tsai/chi-system/ea0627330fa4d0ed3f8c9509c90928b1bea7d328/logo/status-b.png" alt="" width="32" height="32">
+<img class="chi-header__logo chi-header__logo--dark" src="https://raw.githubusercontent.com/47tsai/chi-system/ea0627330fa4d0ed3f8c9509c90928b1bea7d328/logo/status-w.png" alt="" width="32" height="32">
 <span class="chi-header__name">Chi Status</span>
 </a>
 <div class="chi-header__actions">
@@ -47,7 +47,7 @@ a.chi-btn{text-decoration:none}
 </header>
 <nav class="chi-subnav" aria-label="本站導覽"><a href="#overview" aria-current="page">狀態總覽</a><a href="/action/">Actions 控制台</a><a href="https://github.com/47tsai/status" target="_blank" rel="noopener noreferrer">GitHub<span aria-hidden="true">↗</span></a></nav>
 <main class="chi-main" id="main">
-<section class="page-heading"><div class="heading-row"><div><p class="eyebrow"><span class="live-dot"></span> STATUS OVERVIEW</p><h1>狀態總覽</h1><p class="updated" id="updated" aria-live="polite">正在讀取最新狀態…</p></div><div class="heading-actions"><button class="chi-btn chi-btn--primary" id="refresh" type="button"><span id="refresh-icon" aria-hidden="true"></span><span id="refresh-label">重新整理</span></button><a class="chi-btn chi-btn--secondary" href="/action/">前往 Actions 控制台</a></div></div></section>
+<section class="page-heading"><div class="heading-row"><div><p class="eyebrow"><span class="live-dot"></span> STATUS OVERVIEW</p><h1>狀態<b>總覽</b></h1><p class="updated" id="updated" aria-live="polite">正在讀取最新狀態…</p></div><div class="heading-actions"><button class="chi-btn chi-btn--primary" id="refresh" type="button"><span id="refresh-icon" aria-hidden="true"></span><span id="refresh-label">重新整理</span></button><a class="chi-btn chi-btn--secondary" href="/action/">前往 Actions 控制台</a></div></div></section>
 <div id="overview">
 <section class="stats" aria-label="狀態摘要">
 <div class="stat"><span class="stat-label">監控項目</span><strong class="stat-value" id="total">－</strong></div>
