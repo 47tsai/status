@@ -31,3 +31,9 @@ body{background-image:linear-gradient(var(--chi-color-grid-line) 1px,transparent
 .project .tag.warn{color:var(--chi-color-warning);border-color:color-mix(in srgb,var(--chi-color-warning) 40%,var(--chi-color-border-subtle))}
 .project .tag.running{color:var(--chi-color-accent);border-color:color-mix(in srgb,var(--chi-color-accent) 40%,var(--chi-color-border-subtle))}
 .theme-mode-label{font-size:12px;font-weight:650;white-space:nowrap}
+/* 主題切換鈕：圖示＋模式標籤，寬度自適應不擠壓；v2 切角髮絲邊框 */
+.chi-header__theme{width:auto!important;min-width:0;padding:0 14px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;border:1px solid var(--chi-color-line);background:var(--chi-color-panel);color:var(--chi-color-text);border-radius:0;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+.chi-header__theme:hover{border-color:var(--chi-color-accent)}
+.chi-header__theme [data-chi-theme-icon]{color:var(--chi-color-accent);font-size:16px;line-height:1}
+.heading-actions .chi-btn{white-space:nowrap}
+@media(max-width:560px){.heading-actions{display:flex;gap:10px}.heading-actions .chi-btn{flex:1;justify-content:center;padding-inline:10px}}
