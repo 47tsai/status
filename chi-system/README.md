@@ -2,7 +2,7 @@
 
 - Version: **v2.0.0**（status／h／merch accent 跟主題色走）
 - Source repository: https://github.com/47tsai/chi-system
-- Pinned source commit: `cafb978f97a9791f4354a9bcdce7fa287d0d0de8`
+- Pinned source commit: `96588668370639e6aac188c56e1ac86e94da2f2f`
 
 Vendored generated assets (copied from the CHI `dist/` directory at the pinned commit):
 - `tokens.css`
@@ -12,7 +12,7 @@ Vendored generated assets (copied from the CHI `dist/` directory at the pinned c
 
 Logo is referenced pinned, not vendored: the logo files are `logo/status-b.png` /
 `logo/status-w.png` via
-`https://raw.githubusercontent.com/47tsai/chi-system/cafb978f97a9791f4354a9bcdce7fa287d0d0de8/logo/status-*.png`
+`https://raw.githubusercontent.com/47tsai/chi-system/96588668370639e6aac188c56e1ac86e94da2f2f/logo/status-*.png`
 (no floating `main` branch). They are not copied into this repository because
 the GitHub connector cannot push binary files; copy them locally under
 `chi-system/logo/` if a future change makes local copies possible.
