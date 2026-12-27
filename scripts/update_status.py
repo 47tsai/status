@@ -4,6 +4,7 @@ import json
 import os
 import copy
 import re
+import time
 import urllib.request
 import urllib.error
 from datetime import datetime, timedelta, timezone
@@ -94,22 +95,65 @@ def reset_cycle_date(value, reset_hour):
         value = value.astimezone(TAIPEI_TZ).replace(tzinfo=None)
     return (value - timedelta(hours=reset_hour)).date()
 
-def get_json(url):
-    req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=20) as response:
-        return json.load(response)
+def _is_transient(exc):
+    """True for failures worth one retry: rate limits, 5xx, network errors."""
+    if isinstance(exc, urllib.error.HTTPError):
+        return exc.code == 429 or exc.code >= 500
+    return isinstance(exc, (urllib.error.URLError, OSError))
 
-def get_text(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "47tsai-status-dashboard"})
+def get_json(url):
+    # A single transient API failure used to flip a card to the stale
+    # fallback (unknown) for one cycle and back the next, churning a
+    # commit pair. Retry transient failures; real errors still raise.
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(url, headers=HEADERS)
+            with urllib.request.urlopen(req, timeout=20) as response:
+                return json.load(response)
+        except Exception as exc:
+            if attempt == 2 or not _is_transient(exc):
+                raise
+            time.sleep(1.5 * (attempt + 1))
+
+def get_text(url, headers=None):
+    req = urllib.request.Request(
+        url, headers=headers or {"User-Agent": "47tsai-status-dashboard"})
     with urllib.request.urlopen(req, timeout=12) as response:
         return response.read().decode("utf-8", errors="replace")
 
 def raw(repo, path):
-    try:
-        return get_text(RAW_BASE.format(OWNER, repo, path))
-    except Exception as exc:
-        print(f"Optional business record unavailable: {repo}/{path}: {exc}")
-        return None
+    """Fetch a business record file from another monitored repository.
+
+    This used to be a single unauthenticated raw.githubusercontent.com
+    request. From shared Actions runner IPs that intermittently failed
+    (several repositories at once), flipping cards to unknown
+    (來源紀錄讀取失敗) for one 10-minute cycle and back the next — the
+    dominant source of status.json churn commits. Prefer the
+    authenticated Contents API (same auth path as the workflow-runs
+    fetch, which does not flap), fall back to the raw URL, and retry
+    transient failures on each route. Only a failure on every route
+    returns None, so the unknown classification still means the record
+    genuinely could not be read; the success/failure判定 is unchanged.
+    """
+    routes = (
+        (f"https://api.github.com/repos/{OWNER}/{repo}/contents/{path}?ref=main",
+         {**HEADERS, "Accept": "application/vnd.github.raw+json"}),
+        (RAW_BASE.format(OWNER, repo, path),
+         {"User-Agent": "47tsai-status-dashboard"}),
+    )
+    last_exc = None
+    for url, headers in routes:
+        for attempt in range(2):
+            try:
+                return get_text(url, headers)
+            except Exception as exc:
+                last_exc = exc
+                if attempt == 0 and _is_transient(exc):
+                    time.sleep(1.5)
+                    continue
+                break
+    print(f"Optional business record unavailable: {repo}/{path}: {last_exc}")
+    return None
 
 def parse_json(text):
     if not text:
@@ -320,6 +364,21 @@ def inspect_page_content(status, content_type, body, final_url):
 
 
 def health_check(url):
+    """Probe once, and re-probe once before reporting a failure.
+
+    A single transient probe failure (timeout, brief 5xx) used to flip a
+    card to failure for one cycle and back the next, churning commits
+    and risking a false Discord alert. The判定 is unchanged: the retry
+    must still pass the same HTTP/content checks, and a genuinely down
+    endpoint fails both probes.
+    """
+    result = _health_check_once(url)
+    if result is not None and result.get("ok") is False:
+        time.sleep(2)
+        result = _health_check_once(url)
+    return result
+
+def _health_check_once(url):
     """Check HTTP status plus basic page content; this is not a full end-to-end test."""
     if not url:
         return None
@@ -804,7 +863,12 @@ def canonical_payload(payload):
     latencies (the ``回應時間`` metric and the ``· N ms`` tail on VPS detail
     results) and of the dashboard's own card, which points at its latest
     completed run and therefore gets a new run URL, timestamps, duration,
-    commit message, and event every cycle. Comparing canonical forms lets
+    commit message, and event every cycle. The free-game card alternates
+    between its ingest and FGC-sync runs the same way, so its run
+    identity and detail timestamps are normalised too. Card order is
+    presentation derived from updated_at (the self card overtakes other
+    cards as its run advances), so repositories are compared sorted by
+    name; a pure reorder is not a change. Comparing canonical forms lets
     main() keep the previous file (and its timestamps) in those cases.
     Only the volatile values are normalised: status, business_status,
     business_label, detail results/tones, and non-latency metric values are
@@ -819,14 +883,19 @@ def canonical_payload(payload):
         if item.get("event") in ("healthcheck", "monitor-error"):
             item.pop("updated_at", None)
             item.pop("created_at", None)
-        if item.get("name") == "status":
+        if item.get("name") in ("status", "free-game"):
             # The self card always describes the newest completed run of
             # this very workflow, so its run identity changes every cycle
-            # even when the outcome is identical. Drop only the run-scoped
-            # fields; status/business fields below still gate the change.
+            # even when the outcome is identical. The free-game card
+            # alternates between its frequent ingest and FGC-sync runs,
+            # flipping workflow/run_url/timestamps the same way. Drop
+            # only the run-scoped fields; status/business fields below
+            # (including a run starting to fail) still gate the change.
             for field in ("run_url", "created_at", "updated_at",
                           "duration_seconds", "commit_message", "event"):
                 item.pop(field, None)
+            if item.get("name") == "free-game":
+                item.pop("workflow", None)
         item.pop("schedule_age_seconds", None)
         warning = item.get("monitor_warning") or ""
         if "排程執行距今" in warning:
@@ -858,8 +927,17 @@ def canonical_payload(payload):
                     # e.g. "HTTP 200 · …檢查通過 · 682 ms". Strip only
                     # that tail so the outcome text still gates changes.
                     detail["result"] = re.sub(r"\s*·\s*\d+\s*ms\s*$", "", result)
-                if item.get("name") == "status":
+                if item.get("name") in ("status", "free-game"):
+                    # Detail times here are the latest run/catalog
+                    # timestamps; they advance on every routine run even
+                    # when results and counts are identical.
                     detail.pop("time", None)
+    repositories = canonical.get("repositories")
+    if isinstance(repositories, list):
+        canonical["repositories"] = sorted(
+            repositories,
+            key=lambda item: item.get("name", "") if isinstance(item, dict) else "",
+        )
     return canonical
 
 
