@@ -8,7 +8,7 @@ The 47tsai/status repository needs these three secrets in **Settings → Secrets
 
 - CLOUDFLARE_ACCOUNT_ID: your Cloudflare account ID.
 - CLOUDFLARE_API_TOKEN: a Cloudflare API token allowed to edit/deploy Workers for this account.
-- STATUS_WORKFLOW_TOKEN: a fine-grained GitHub personal access token with **Actions: Read and write** for only these currently enabled repositories: `status`, `chi-source`, `chi-source-personal`, `free-game`, `sc-auto-claim`, `bahasign`, and `apktwsign`. Do not grant access to unrelated repositories. If the allowlist changes, review and update this token's repository access deliberately.
+- STATUS_WORKFLOW_TOKEN: a fine-grained GitHub personal access token with **Actions: Read and write** for only these currently enabled repositories: `status`, `free-game`, `sc-auto-claim`, `bahasign`, and `apktwsign`. Do not grant access to unrelated repositories. If the allowlist changes, review and update this token's repository access deliberately.
 
 Do not paste any of these values into chat or commit them to the repository.
 
@@ -24,7 +24,7 @@ The Worker URL is configured in action/index.html (`API_URL`). The control panel
 
 ## Project scope and safety
 
-- The current trigger catalog contains seven workflows: `status`, `chi-source`, `chi-source-personal`, `free-game`, `sc-auto-claim`, `bahasign`, and `apktwsign`. A project appearing on the dashboard does not automatically make its workflow triggerable.
+- The current trigger catalog contains five workflows: `status`, `free-game`, `sc-auto-claim`, `bahasign`, and `apktwsign`. A project appearing on the dashboard does not automatically make its workflow triggerable.
 - `h`, `merch`, and `nav` are not currently enabled in this Worker catalog. NAV's version workflow depends on real push commit metadata; VPS-01 is an external health check, not a GitHub Actions workflow.
 - The Worker only dispatches the `main` branch and validates repository, workflow, ref, input names, input types, and input lengths against the allowlist schema. Request bodies are capped at 16 KiB; malformed JSON and non-JSON content types are rejected before dispatch.
 - Chi Auth userinfo requests time out after 5 seconds; GitHub API dispatch requests time out after 10 seconds. Both upstream requests disable automatic redirects. Network errors and timeouts return a safe 502 response without exposing credentials or upstream response bodies. A network error or timeout can leave the dispatch outcome unknown, so inspect the target repository's Actions run history before retrying to avoid accidentally launching a duplicate run.

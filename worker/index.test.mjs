@@ -251,11 +251,10 @@ test("rejects dispatch to a workflow outside the allowlist", async () => {
 test("rejects non-main refs and unsupported inputs", async () => {
   const wrongRef = await runWorker(request({ ref: "feature" }), env);
   const wrongInput = await runWorker(request({ repository: "47tsai/status", workflow: "update-status.yml", inputs: { arbitrary: "value" } }), env);
-  const oversizedInput = await runWorker(request({ repository: "47tsai/chi-source", workflow: "main.yml", inputs: { app: "x".repeat(101) } }), env);
+  const removedWorkflow = await runWorker(request({ repository: "47tsai/chi-source", workflow: "main.yml", inputs: { app: "all" } }), env);
   assert.equal(wrongRef.status, 400);
   assert.equal(wrongInput.status, 400);
-  assert.equal(oversizedInput.status, 400);
-  assert.match((await oversizedInput.json()).error, /at most 100 characters/);
+  assert.equal(removedWorkflow.status, 403);
 });
 
 test("rejects request bodies larger than 16 KiB before parsing or dispatch", async () => {
@@ -412,23 +411,23 @@ test("does not expose or log GitHub upstream response bodies", async () => {
 
 test("rejects malformed and wrongly typed workflow inputs", async () => {
   const wrongType = await runWorker(request({
-    repository: "47tsai/chi-source",
-    workflow: "main.yml",
+    repository: "47tsai/status",
+    workflow: "update-status.yml",
     inputs: { app: 123 },
   }), env);
   const arrayInputs = await runWorker(request({
-    repository: "47tsai/chi-source",
-    workflow: "main.yml",
+    repository: "47tsai/status",
+    workflow: "update-status.yml",
     inputs: ["all"],
   }), env);
   const nullInputs = await runWorker(request({
-    repository: "47tsai/chi-source",
-    workflow: "main.yml",
+    repository: "47tsai/status",
+    workflow: "update-status.yml",
     inputs: null,
   }), env);
 
   assert.equal(wrongType.status, 400);
-  assert.match((await wrongType.json()).error, /must be text/);
+  assert.match((await wrongType.json()).error, /Unsupported input/);
   assert.equal(arrayInputs.status, 400);
   assert.match((await arrayInputs.json()).error, /object/);
   assert.equal(nullInputs.status, 400);
@@ -444,17 +443,17 @@ test("dispatches an approved workflow with only validated inputs", async () => {
   };
   try {
     const response = await runWorker(request({
-      repository: "47tsai/chi-source",
-      workflow: "main.yml",
+      repository: "47tsai/free-game",
+      workflow: "free-game.yml",
       ref: "main",
-      inputs: { app: "all" },
+      inputs: {},
     }), env);
     const result = await jsonResponse(response);
     assert.equal(response.status, 202);
     assert.equal(result.body.ok, true);
-    assert.match(captured.url, /47tsai\/chi-source\/actions\/workflows\/main\.yml\/dispatches$/);
+    assert.match(captured.url, /47tsai\/free-game\/actions\/workflows\/free-game\.yml\/dispatches$/);
     assert.equal(captured.options.headers.Authorization, "Bearer test-token");
-    assert.deepEqual(JSON.parse(captured.options.body), { ref: "main", inputs: { app: "all" } });
+    assert.deepEqual(JSON.parse(captured.options.body), { ref: "main", inputs: {} });
     assert.ok(captured.options.signal instanceof AbortSignal);
   } finally {
     globalThis.fetch = originalFetch;
@@ -509,7 +508,7 @@ test("catalog GET does not consume the workflow-dispatch quota", async () => {
   assert.equal(result.body.ok, true);
   assert.ok(Array.isArray(result.body.workflows));
   assert.deepEqual([...new Set(result.body.workflows.map(item => item.group))].sort((a, b) => a.localeCompare(b, "zh-Hant")), [...["自動化", "更新", "維護"]].sort((a, b) => a.localeCompare(b, "zh-Hant")));
-  assert.equal(result.body.workflows.length, 7);
+  assert.equal(result.body.workflows.length, 5);
   assert.ok(result.body.workflows.every(item => item.available !== false));
   assert.ok(result.body.workflows.every(item => typeof item.description === "string" && item.description.length > 0));
   assert.equal(dispatchLimitCalls, 0);
