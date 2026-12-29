@@ -7,9 +7,10 @@
 <title>Chi Status · Actions 控制台</title>
 <script src="../chi-system/theme.js?v=20261227"></script>
 <script src="../chi-system/icon.js?v=20261227"></script>
-<link rel="stylesheet" href="../chi-system/tokens.css?v=20261227">
-<link rel="stylesheet" href="../chi-system/components.css?v=20261227">
-<link rel="stylesheet" href="../shared.css?v=20261229">
+<link rel="stylesheet" href="../chi-system/tokens.css?v=20261229-chi-3de7eea">
+<link rel="stylesheet" href="../chi-system/components.css?v=20261229-chi-3de7eea">
+<script src="../chi-system/motion.js?v=20261229-chi-3de7eea"></script>
+<link rel="stylesheet" href="../shared.css?v=20261229-motion">
 <style>
 *,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
 :focus-visible{outline:var(--chi-focus-width) solid var(--chi-color-focus-ring);outline-offset:var(--chi-focus-offset)}
@@ -64,8 +65,8 @@
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
-<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/47tsai/chi-system/96588668370639e6aac188c56e1ac86e94da2f2f/logo/status-w.png">
-<link rel="apple-touch-icon" href="https://raw.githubusercontent.com/47tsai/chi-system/96588668370639e6aac188c56e1ac86e94da2f2f/logo/status-w.png">
+<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/47tsai/chi-system/3de7eeaff1d3d530fc406c474b56ba23f3414cf8/logo/status-w.png">
+<link rel="apple-touch-icon" href="https://raw.githubusercontent.com/47tsai/chi-system/3de7eeaff1d3d530fc406c474b56ba23f3414cf8/logo/status-w.png">
 </head>
 
 <body>
@@ -73,8 +74,8 @@
 <div class="chi-shell"><div class="chi-content">
 <header class="chi-header">
 <a class="chi-header__brand" href="/" aria-label="Chi Status 狀態總覽首頁">
-<img class="chi-header__logo chi-header__logo--light" src="https://raw.githubusercontent.com/47tsai/chi-system/96588668370639e6aac188c56e1ac86e94da2f2f/logo/status-b.png" alt="" width="32" height="32">
-<img class="chi-header__logo chi-header__logo--dark" src="https://raw.githubusercontent.com/47tsai/chi-system/96588668370639e6aac188c56e1ac86e94da2f2f/logo/status-w.png" alt="" width="32" height="32">
+<img class="chi-header__logo chi-header__logo--light" src="https://raw.githubusercontent.com/47tsai/chi-system/3de7eeaff1d3d530fc406c474b56ba23f3414cf8/logo/status-b.png" alt="" width="32" height="32">
+<img class="chi-header__logo chi-header__logo--dark" src="https://raw.githubusercontent.com/47tsai/chi-system/3de7eeaff1d3d530fc406c474b56ba23f3414cf8/logo/status-w.png" alt="" width="32" height="32">
 <span class="chi-header__name">Chi Status</span>
 </a>
 <div class="chi-header__actions">
@@ -293,6 +294,11 @@ async function api(path, options={}) {
   }
   return data;
 }
+// 計數數字滾動（chi-system v2.2.0 ChiNumber）：有載 motion.js 就逐位滾動，沒載到退回純數字，口徑不變。
+function setCount(el, value, label) {
+  if (window.ChiNumber) window.ChiNumber.set(el, value, { label: label || String(value) });
+  else el.textContent = String(value);
+}
 function create(tag, cls, text) {
   const el = document.createElement(tag);
   if (cls) el.className = cls;
@@ -310,7 +316,15 @@ function render() {
   });
   const groupOrder = {"維護":0,"更新":1,"自動化":2};
   visible.sort((a,b) => (groupOrder[a.group] ?? 99) - (groupOrder[b.group] ?? 99) || a.name.localeCompare(b.name, "zh-Hant"));
-  $("count").textContent = `${visible.length} / ${workflows.length} 項`;
+  const countEl = $("count");
+  let countShown = countEl.querySelector(".result-count__shown");
+  if (!countShown) {
+    countEl.textContent = "";
+    countShown = create("span", "result-count__shown");
+    countEl.append(countShown, document.createTextNode(" / "), create("span", "result-count__total"), document.createTextNode(" 項"));
+  }
+  setCount(countShown, visible.length, visible.length + " 項");
+  setCount(countEl.querySelector(".result-count__total"), workflows.length, "共 " + workflows.length + " 項");
   const root = $("workflows");
   root.replaceChildren();
   if (!visible.length) {
@@ -331,7 +345,10 @@ function render() {
       const section = create("section", "workflow-group");
       const heading = create("div", "group-heading");
       const groupTotal = groupTotals.get(groupName) || 0;
-      heading.append(create("h2", "group-title", groupName), create("span", "group-count", `${groupTotal} 項`));
+      const groupCount = create("span", "group-count");
+      if (window.ChiNumber) groupCount.innerHTML = window.ChiNumber.html(groupTotal, { label: groupTotal + " 項" }) + " 項";
+      else groupCount.textContent = `${groupTotal} 項`;
+      heading.append(create("h2", "group-title", groupName), groupCount);
       activeGrid = create("div", "group-grid");
       section.append(heading, activeGrid);
       root.append(section);

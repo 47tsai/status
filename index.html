@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#F6F8FA">
 <title>Chi Status · 狀態總覽</title>
-<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/47tsai/chi-system/96588668370639e6aac188c56e1ac86e94da2f2f/logo/status-w.png">
-<link rel="apple-touch-icon" href="https://raw.githubusercontent.com/47tsai/chi-system/96588668370639e6aac188c56e1ac86e94da2f2f/logo/status-w.png">
+<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/47tsai/chi-system/3de7eeaff1d3d530fc406c474b56ba23f3414cf8/logo/status-w.png">
+<link rel="apple-touch-icon" href="https://raw.githubusercontent.com/47tsai/chi-system/3de7eeaff1d3d530fc406c474b56ba23f3414cf8/logo/status-w.png">
 <script src="chi-system/theme.js?v=20261227"></script>
 <script src="chi-system/icon.js?v=20261227"></script>
-<link rel="stylesheet" href="chi-system/tokens.css?v=20261227">
-<link rel="stylesheet" href="chi-system/components.css?v=20261227">
-<link rel="stylesheet" href="shared.css?v=20261229">
+<link rel="stylesheet" href="chi-system/tokens.css?v=20261229-chi-3de7eea">
+<link rel="stylesheet" href="chi-system/components.css?v=20261229-chi-3de7eea">
+<script src="chi-system/motion.js?v=20261229-chi-3de7eea"></script>
+<link rel="stylesheet" href="shared.css?v=20261229-motion">
 <style>
 *,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
 :focus-visible{outline:var(--chi-focus-width) solid var(--chi-color-focus-ring);outline-offset:var(--chi-focus-offset)}
@@ -37,8 +38,8 @@ a.chi-btn{text-decoration:none}
 <div class="chi-shell"><div class="chi-content">
 <header class="chi-header">
 <a class="chi-header__brand" href="/" aria-label="Chi Status 狀態總覽首頁">
-<img class="chi-header__logo chi-header__logo--light" src="https://raw.githubusercontent.com/47tsai/chi-system/96588668370639e6aac188c56e1ac86e94da2f2f/logo/status-b.png" alt="" width="32" height="32">
-<img class="chi-header__logo chi-header__logo--dark" src="https://raw.githubusercontent.com/47tsai/chi-system/96588668370639e6aac188c56e1ac86e94da2f2f/logo/status-w.png" alt="" width="32" height="32">
+<img class="chi-header__logo chi-header__logo--light" src="https://raw.githubusercontent.com/47tsai/chi-system/3de7eeaff1d3d530fc406c474b56ba23f3414cf8/logo/status-b.png" alt="" width="32" height="32">
+<img class="chi-header__logo chi-header__logo--dark" src="https://raw.githubusercontent.com/47tsai/chi-system/3de7eeaff1d3d530fc406c474b56ba23f3414cf8/logo/status-w.png" alt="" width="32" height="32">
 <span class="chi-header__name">Chi Status</span>
 </a>
 <div class="chi-header__actions">
@@ -68,7 +69,9 @@ a.chi-btn{text-decoration:none}
 const $=id=>document.getElementById(id);let items=[],lastGeneratedAt=null,loading=false,loadError='';
 const labels={success:'成功',failure:'失敗',cancelled:'已取消',in_progress:'執行中',queued:'排隊中',requested:'等待中',waiting:'等待中',timed_out:'逾時',action_required:'需要處理',skipped:'已略過',unknown:'狀態未知',running:'執行中'};
 const kindLabels={dashboard:'監控儀表板',vps:'VPS 服務',claim:'自動領取',checkin:'自動簽到',source:'來源更新',deploy:'網站部署',freegame:'限免遊戲',website:'外部服務',project:'一般專案'};
-const text=s=>String(s??'');const escapeHTML=s=>text(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const text=s=>String(s??'');
+// 計數數字滾動（chi-system v2.2.0 ChiNumber）：有載 motion.js 就逐位滾動，沒載到退回純數字，口徑不變。
+const setCount=(el,value,label)=>{if(window.ChiNumber)window.ChiNumber.set(el,value,{label:label||String(value)});else el.textContent=String(value)};const escapeHTML=s=>text(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const isWorkflowBad=x=>['failure','timed_out','action_required','startup_failure'].includes(x.status);
 const isBusinessBad=x=>x.business?.business_status==='failure';
 const isRunning=x=>['in_progress','queued','requested','waiting'].includes(x.status);
@@ -84,7 +87,7 @@ function render(){
  const filtered=items.filter(x=>{const b=x.business||{},hay=[x.name,x.full_name,x.workflow,x.branch,x.commit_message,x.monitor_warning,b.title,b.business_label,...(b.metrics||[]).flatMap(m=>[m.label,m.value]),...(b.details||[]).flatMap(d=>[d.label,d.result,d.time])].join(' ').toLowerCase();if(q&&!hay.includes(q))return false;if(f==='attention'&&!needsAttention(x))return false;if(f==='business-failure'&&!isBusinessBad(x))return false;if(f==='workflow-failure'&&!isWorkflowBad(x))return false;if(f==='success'&&health(x)!=='good')return false;if(f==='running'&&!isRunning(x))return false;if(c!=='all'&&b.kind!==c)return false;return true});
  const order={status:0,'vps-01':1,'vps-02':2,'sc-auto-claim':3,apktwsign:4,bahasign:5,'free-game':6,'vaultwarden-service':9,'chi-auth-service':10,'chi-home':11,nav:12,merch:13,'sub-service':14,h:15};const severity=x=>isWorkflowBad(x)||isBusinessBad(x)?0:x.monitor_warning?1:isRunning(x)?1:(x.business?.business_status==='success'&&x.status==='success')?3:2;
  filtered.sort((a,b)=>(order[a.name]??100)-(order[b.name]??100)||severity(a)-severity(b)||(new Date(b.updated_at||0)-new Date(a.updated_at||0)));
- $('total').textContent=items.length;$('bizok').textContent=items.filter(x=>x.business?.business_status==='success').length;const attentionCount=items.filter(x=>health(x)==='bad'||health(x)==='warn').length;$('attention').textContent=attentionCount;$('attention').classList.toggle('is-attention',attentionCount>0);$('running').textContent=items.filter(isRunning).length;$('result-count').textContent='顯示 '+filtered.length+' / '+items.length+' 個項目';
+ setCount($('total'),items.length,items.length+' 個監控項目');const bizokCount=items.filter(x=>x.business?.business_status==='success').length;setCount($('bizok'),bizokCount,bizokCount+' 個業務正常');const attentionCount=items.filter(x=>health(x)==='bad'||health(x)==='warn').length;setCount($('attention'),attentionCount,attentionCount+' 個需要留意');$('attention').classList.toggle('is-attention',attentionCount>0);const runningCount=items.filter(isRunning).length;setCount($('running'),runningCount,runningCount+' 個執行中');const rc=$('result-count');let rcShown=rc.querySelector('.result-count__shown');if(!rcShown){rc.textContent='顯示 ';rcShown=document.createElement('span');rcShown.className='result-count__shown';const rcTotal=document.createElement('span');rcTotal.className='result-count__total';rc.append(rcShown,document.createTextNode(' / '),rcTotal,document.createTextNode(' 個項目'))}setCount(rcShown,filtered.length,'顯示 '+filtered.length+' 個項目');setCount(rc.querySelector('.result-count__total'),items.length,'共 '+items.length+' 個項目');
  const root=$('projects');root.replaceChildren();
  if(!filtered.length){root.innerHTML='<div class="chi-state"><p class="chi-state__title">沒有符合條件的監控項目</p><p class="chi-state__desc">請調整搜尋文字或篩選條件。</p></div>';return}
  for(const x of filtered){const b=x.business||{},metrics=b.metrics||[],details=b.details||[],h=health(x);const card=document.createElement('article');card.className='project';card.dataset.health=h;
